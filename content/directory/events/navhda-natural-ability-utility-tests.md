@@ -1,8 +1,9 @@
 ---
-title: "NAVHDA Natural Ability and Utility Tests"
+title: "NAVHDA Natural Ability, Gun Dog, and Utility Tests"
 slug: "navhda-natural-ability-utility-tests"
 category: "events"
-summary: "NAVHDA field tests that evaluate natural hunting ability in young dogs and trained performance in mature versatile dogs."
+summary: "NAVHDA field tests that evaluate natural hunting ability in young dogs and trained performance in mature versatile dogs, hosted by chapters across North America."
+region: "National"
 location: "National"
 website: "https://www.navhda.org"
 tags:
@@ -14,6 +15,8 @@ isPlaceholder: false
 featured: true
 ---
 
-NAVHDA Natural Ability tests are typically run on younger dogs and look at innate hunting traits such as nose, search, pointing, and cooperation. Utility tests evaluate a trained versatile dog across field, water, and tracking work.
+NAVHDA Natural Ability tests are run on young dogs and look at inherited hunting traits such as nose, search, tracking, pointing, water work, desire, and cooperation. The Gun Dog Test and Utility Test evaluate trained versatile dogs in field and water work. Dogs are judged one at a time against a standard and earn Prize I, II, or III.
 
-Test weekends are hosted by chapters and prize sponsors. Calendars move, so confirm dates, eligibility, and entry deadlines on the official NAVHDA site rather than relying on a third-party recap.
+NAVHDA publishes a public test calendar listing upcoming chapter tests with dates, locations, and test secretaries: https://portal.navhda.us/public/reports/test-calender. Owners and handlers must be NAVHDA International members to enter. Confirm dates, eligibility, and entry deadlines with the hosting chapter.
+
+GSP Hub is independent and is not affiliated with NAVHDA.

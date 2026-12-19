@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { NAV_LINKS, SITE_NAME } from "@/lib/site";
@@ -7,7 +8,18 @@ export function Footer() {
     <footer className="mt-16 border-t border-stone-border bg-forest text-parchment">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <p className="font-display text-2xl">{SITE_NAME}</p>
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-parchment">
+              <Image
+                src="/gsp-hub-logo.png"
+                alt="GSP Hub emblem"
+                width={40}
+                height={40}
+                className="h-10 w-10 object-contain"
+              />
+            </span>
+            <p className="font-display text-2xl">{SITE_NAME}</p>
+          </div>
           <p className="mt-3 max-w-sm text-sm leading-6 text-stone">
             Practical notes for German Shorthaired Pointer owners: training,
             health, community, and the gear that actually earns a place in the

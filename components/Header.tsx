@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -13,9 +14,14 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-stone-border bg-parchment/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-semibold text-parchment">
-            G
-          </span>
+          <Image
+            src="/gsp-hub-logo.png"
+            alt="GSP Hub emblem"
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 object-contain"
+            priority
+          />
           <span className="font-display text-xl text-forest">{SITE_NAME}</span>
         </Link>
 

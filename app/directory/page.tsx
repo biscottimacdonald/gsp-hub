@@ -29,9 +29,9 @@ export default async function DirectoryPage() {
           Breeders, trainers, events, gear, and health resources
         </h1>
         <p className="mt-3 max-w-3xl text-muted">
-          Search the starter listings, filter by category, and narrow Breeders &
-          Rescues by region. Placeholder entries are marked until they are
-          verified.
+          Search the listings, filter by category, and narrow Breeders &
+          Rescues by region. Remaining placeholder entries are marked until they
+          are verified.
         </p>
         <div className="mt-8">
           <SponsorSlot />
