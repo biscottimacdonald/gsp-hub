@@ -12,20 +12,24 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-border bg-parchment/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6 sm:py-2.5">
+        <Link
+          href="/"
+          className="flex min-w-0 items-center gap-2.5 sm:gap-3"
+          onClick={() => setOpen(false)}
+        >
           <Image
             src="/gsp-hub-logo.png"
             alt="GSP Hub emblem"
-            width={40}
-            height={40}
-            className="h-10 w-10 shrink-0 object-contain"
-            priority
+            width={64}
+            height={64}
+            className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"
+            preload
           />
-          <span className="font-display text-xl text-forest">{SITE_NAME}</span>
+          <span className="truncate font-display text-xl text-forest">{SITE_NAME}</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+        <nav className="hidden shrink-0 items-center gap-6 md:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
             const active =
               pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -45,7 +49,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center rounded-md border border-stone-border px-3 py-2 text-sm text-forest md:hidden"
+          className="inline-flex shrink-0 items-center rounded-md border border-stone-border px-3 py-2 text-sm text-forest md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}

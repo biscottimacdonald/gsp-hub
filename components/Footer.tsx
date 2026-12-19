@@ -9,13 +9,13 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-parchment">
+            <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-parchment">
               <Image
                 src="/gsp-hub-logo.png"
                 alt="GSP Hub emblem"
-                width={40}
-                height={40}
-                className="h-10 w-10 object-contain"
+                width={56}
+                height={56}
+                className="h-14 w-14 object-contain"
               />
             </span>
             <p className="font-display text-2xl">{SITE_NAME}</p>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -17,31 +18,47 @@ export default async function HomePage() {
   return (
     <main>
       <section className="border-b border-stone-border bg-forest text-parchment">
-        <Container className="py-16 sm:py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone">
-            For German Shorthaired Pointer people
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">
-            A steady home base for training, health, community, and the field.
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-stone sm:text-lg">
-            GSP Hub gathers practical guides, a growing directory of breeders,
-            rescues, trainers, and events, and field-ready merch — without the
-            noise.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/directory"
-              className="inline-flex justify-center rounded-md bg-rust px-5 py-3 text-sm font-semibold text-white"
-            >
-              Explore Directory
-            </Link>
-            <Link
-              href="/guides"
-              className="inline-flex justify-center rounded-md border border-stone px-5 py-3 text-sm font-semibold text-parchment"
-            >
-              Read Guides
-            </Link>
+        <Container className="py-10 sm:py-14 lg:py-20">
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <div className="order-2 lg:order-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone">
+                For German Shorthaired Pointer people
+              </p>
+              <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">
+                A steady home base for training, health, community, and the field.
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-7 text-stone sm:text-lg">
+                GSP Hub gathers practical guides, a growing directory of breeders,
+                rescues, trainers, and events, and field-ready merch — without the
+                noise.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/directory"
+                  className="inline-flex justify-center rounded-md bg-rust px-5 py-3 text-sm font-semibold text-white"
+                >
+                  Explore Directory
+                </Link>
+                <Link
+                  href="/guides"
+                  className="inline-flex justify-center rounded-md border border-stone px-5 py-3 text-sm font-semibold text-parchment"
+                >
+                  Read Guides
+                </Link>
+              </div>
+            </div>
+            <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+              <Image
+                src="/gsp-hub-logo.png"
+                alt="GSP Hub emblem"
+                width={288}
+                height={288}
+                sizes="(min-width: 1024px) 288px, (min-width: 640px) 224px, 176px"
+                className="h-44 w-44 object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.38)] sm:h-56 sm:w-56 lg:h-72 lg:w-72"
+                preload
+                fetchPriority="high"
+              />
+            </div>
           </div>
         </Container>
       </section>
