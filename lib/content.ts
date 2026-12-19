@@ -1,0 +1,161 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import matter from "gray-matter";
+import { cacheLife } from "next/cache";
+import {
+  asBoolean,
+  asString,
+  asStringArray,
+  markdownToHtml,
+} from "@/lib/markdown";
+import {
+  DIRECTORY_CATEGORIES,
+  DIRECTORY_REGIONS,
+  isDirectoryCategory,
+  type DirectoryCategorySlug,
+  type DirectoryRegion,
+} from "@/lib/site";
+import type { DirectoryEntry, FaqItem, Guide } from "@/lib/types";
+
+const CONTENT_ROOT = path.join(process.cwd(), "content");
+
+function isRegion(value: string): value is DirectoryRegion {
+  return (DIRECTORY_REGIONS as readonly string[]).includes(value);
+}
+
+function parseFaq(value: unknown): FaqItem[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const record = item as Record<string, unknown>;
+    const question = asString(record.question);
+    const answer = asString(record.answer);
+    if (!question || !answer) return [];
+    return [{ question, answer }];
+  });
+}
+
+async function readMarkdownFiles(directory: string): Promise<string[]> {
+  try {
+    const files = await fs.readdir(directory);
+    return files.filter(
+      (file) => file.endsWith(".md") && !file.startsWith("_"),
+    );
+  } catch {
+    return [];
+  }
+}
+
+export async function getDirectoryEntries(): Promise<DirectoryEntry[]> {
+  "use cache";
+  cacheLife("max");
+
+  const entries: DirectoryEntry[] = [];
+
+  for (const category of DIRECTORY_CATEGORIES) {
+    const directory = path.join(CONTENT_ROOT, "directory", category.slug);
+    const files = await readMarkdownFiles(directory);
+
+    for (const file of files) {
+      const raw = await fs.readFile(path.join(directory, file), "utf8");
+      const parsed = matter(raw);
+      const data = parsed.data as Record<string, unknown>;
+      const slug = asString(data.slug, file.replace(/\.md$/, ""));
+      const categoryValue = asString(data.category, category.slug);
+      if (!isDirectoryCategory(categoryValue)) continue;
+
+      const regionValue = asString(data.region);
+      entries.push({
+        slug,
+        title: asString(data.title, slug),
+        category: categoryValue,
+        summary: asString(data.summary),
+        region: isRegion(regionValue) ? regionValue : undefined,
+        location: asString(data.location) || undefined,
+        website: asString(data.website) || undefined,
+        tags: asStringArray(data.tags),
+        isPlaceholder: asBoolean(data.isPlaceholder),
+        featured: asBoolean(data.featured),
+        affiliateUrl: asString(data.affiliateUrl) || undefined,
+        priceRange: asString(data.priceRange) || undefined,
+        bestFor: asString(data.bestFor) || undefined,
+        bodyMarkdown: parsed.content.trim(),
+        bodyHtml: await markdownToHtml(parsed.content),
+      });
+    }
+  }
+
+  return entries.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+export async function getDirectoryEntriesByCategory(
+  category: DirectoryCategorySlug,
+): Promise<DirectoryEntry[]> {
+  const entries = await getDirectoryEntries();
+  return entries.filter((entry) => entry.category === category);
+}
+
+export async function getDirectoryEntry(
+  category: DirectoryCategorySlug,
+  slug: string,
+): Promise<DirectoryEntry | undefined> {
+  const entries = await getDirectoryEntriesByCategory(category);
+  return entries.find((entry) => entry.slug === slug);
+}
+
+export async function getDirectoryCounts(): Promise<
+  Record<DirectoryCategorySlug, number>
+> {
+  const entries = await getDirectoryEntries();
+  return DIRECTORY_CATEGORIES.reduce(
+    (counts, category) => {
+      counts[category.slug] = entries.filter(
+        (entry) => entry.category === category.slug,
+      ).length;
+      return counts;
+    },
+    {} as Record<DirectoryCategorySlug, number>,
+  );
+}
+
+export async function getGuides(): Promise<Guide[]> {
+  "use cache";
+  cacheLife("max");
+
+  const directory = path.join(CONTENT_ROOT, "guides");
+  const files = await readMarkdownFiles(directory);
+  const guides: Guide[] = [];
+
+  for (const file of files) {
+    const raw = await fs.readFile(path.join(directory, file), "utf8");
+    const parsed = matter(raw);
+    const data = parsed.data as Record<string, unknown>;
+    const slug = asString(data.slug, file.replace(/\.md$/, ""));
+
+    guides.push({
+      slug,
+      title: asString(data.title, slug),
+      description: asString(data.description),
+      date: asString(data.date),
+      updated: asString(data.updated) || undefined,
+      category: asString(data.category, "Guide"),
+      quickAnswer: asString(data.quickAnswer),
+      faq: parseFaq(data.faq),
+      featured: asBoolean(data.featured),
+      bodyMarkdown: parsed.content.trim(),
+      bodyHtml: await markdownToHtml(parsed.content),
+    });
+  }
+
+  return guides.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export async function getGuide(slug: string): Promise<Guide | undefined> {
+  const guides = await getGuides();
+  return guides.find((guide) => guide.slug === slug);
+}
+
+export async function getLatestGuides(limit = 4): Promise<Guide[]> {
+  const guides = await getGuides();
+  return guides.slice(0, limit);
+}
