@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { ProductArtwork } from "@/components/ProductArtwork";
 import { SponsorSlot } from "@/components/SponsorSlot";
@@ -17,8 +18,8 @@ export default async function HomePage() {
 
   return (
     <main>
-      <section className="border-b border-stone-border bg-forest text-parchment">
-        <Container className="py-10 sm:py-14 lg:py-20">
+      <HeroCarousel>
+        <Container className="py-8 sm:py-14 lg:py-20">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div className="order-2 lg:order-1">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone">
@@ -61,7 +62,7 @@ export default async function HomePage() {
             </div>
           </div>
         </Container>
-      </section>
+      </HeroCarousel>
 
       <Container className="py-12">
         <SponsorSlot />
