@@ -1,0 +1,58 @@
+import type { MetadataRoute } from "next";
+import { merchProducts } from "@/content/merch/products";
+import { getDirectoryEntries, getGuides } from "@/lib/content";
+import { DIRECTORY_CATEGORIES, getSiteUrl } from "@/lib/site";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const siteUrl = getSiteUrl();
+  const [entries, guides] = await Promise.all([
+    getDirectoryEntries(),
+    getGuides(),
+  ]);
+
+  const staticRoutes = [
+    "",
+    "/directory",
+    "/guides",
+    "/merch",
+    "/newsletter",
+    "/about",
+    "/contact",
+  ].map((path) => ({
+    url: `${siteUrl}${path}`,
+    changeFrequency: "weekly" as const,
+    priority: path === "" ? 1 : 0.8,
+  }));
+
+  const categoryRoutes = DIRECTORY_CATEGORIES.map((category) => ({
+    url: `${siteUrl}/directory/${category.slug}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
+  const listingRoutes = entries.map((entry) => ({
+    url: `${siteUrl}/directory/${entry.category}/${entry.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  const guideRoutes = guides.map((guide) => ({
+    url: `${siteUrl}/guides/${guide.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const merchRoutes = merchProducts.map((product) => ({
+    url: `${siteUrl}/merch/${product.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...listingRoutes,
+    ...guideRoutes,
+    ...merchRoutes,
+  ];
+}

@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Container } from "@/components/Container";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Why GSP Hub exists, how listings are edited, and how affiliate links and sponsorships are handled.",
+  openGraph: {
+    title: "About GSP Hub",
+    description:
+      "Why GSP Hub exists, how listings are edited, and how affiliate links and sponsorships are handled.",
+  },
+};
+
+export default function AboutPage() {
+  return (
+    <main>
+      <Container className="py-12">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
+          About
+        </p>
+        <h1 className="mt-2 font-display text-4xl text-forest">
+          A practical hub for GSP people
+        </h1>
+        <div className="prose-gsp mt-6 max-w-3xl">
+          <h2>Mission</h2>
+          <p>
+            GSP Hub exists to help German Shorthaired Pointer owners find clear
+            training guidance, honest health reminders, and a directory they can
+            actually use. The breed asks a lot of a household. The internet often
+            answers with noise.
+          </p>
+          <h2>Why this site exists</h2>
+          <p>
+            GSPs are versatile hunting dogs with a high need for work, scent, and
+            structure. New owners need a first-year map. Experienced owners need
+            a cleaner way to find clubs, events, and gear. This site is built as
+            that map: guides, listings, and a short newsletter.
+          </p>
+          <h2>Editorial standards</h2>
+          <ul>
+            <li>National organizations are described from public, general facts.</li>
+            <li>
+              Sample local listings are marked as starter listings until they are
+              verified. We do not invent phone numbers or present unverified
+              contacts as confirmed.
+            </li>
+            <li>
+              Health pages are educational. They are not a substitute for a
+              veterinarian.
+            </li>
+            <li>
+              Training pages favor reward-based, field-aware methods and daily
+              structure.
+            </li>
+          </ul>
+          <h2>Affiliate and sponsorship transparency</h2>
+          <p>
+            Some gear listings may use affiliate links. Those links are labeled.
+            A commission never buys a ranking. Sponsor slots are marked as
+            sponsor slots and live separately from directory order. If you want
+            to sponsor a slot or an issue, use the{" "}
+            <Link href="/contact#sponsor">contact form</Link>.
+          </p>
+          <p>
+            GSP Hub is independent. It is not affiliated with the AKC, GSPCA,
+            NAVHDA, or any rescue.
+          </p>
+        </div>
+      </Container>
+    </main>
+  );
+}

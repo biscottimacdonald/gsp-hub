@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #1f3a2e;
+  --color-forest-mid: #2a4b3c;
+  --color-parchment: #f7f4ee;
+  --color-stone: #eae4d7;
+  --color-stone-border: #d6cebe;
+  --color-rust: #b55a2d;
+  --color-ink: #1c2420;
+  --color-muted: #4f5a53;
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-parchment);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.prose-gsp {
+  color: var(--color-ink);
+  line-height: 1.7;
+}
+
+.prose-gsp h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  color: var(--color-forest);
+}
+
+.prose-gsp h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  color: var(--color-forest-mid);
+}
+
+.prose-gsp p,
+.prose-gsp ul,
+.prose-gsp ol {
+  margin-bottom: 1rem;
+}
+
+.prose-gsp ul,
+.prose-gsp ol {
+  padding-left: 1.25rem;
+}
+
+.prose-gsp ul {
+  list-style: disc;
+}
+
+.prose-gsp ol {
+  list-style: decimal;
+}
+
+.prose-gsp li {
+  margin-bottom: 0.35rem;
+}
+
+.prose-gsp a {
+  color: var(--color-rust);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-gsp strong {
+  font-weight: 650;
+}
+
+.prose-gsp blockquote {
+  border-left: 3px solid var(--color-rust);
+  padding-left: 1rem;
+  color: var(--color-muted);
+}
