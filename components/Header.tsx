@@ -29,7 +29,7 @@ export function Header() {
           <span className="truncate font-display text-xl text-forest">{SITE_NAME}</span>
         </Link>
 
-        <nav className="hidden shrink-0 items-center gap-6 md:flex" aria-label="Primary">
+        <nav className="hidden shrink-0 items-center gap-4 lg:gap-6 md:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
             const active =
               pathname === link.href || pathname.startsWith(`${link.href}/`);

@@ -1,6 +1,6 @@
 # The GSP Hub
 
-The GSP Hub is a Next.js App Router site for German Shorthaired Pointer owners and enthusiasts. It includes a Markdown directory, practical guides, a merch storefront with waitlist fallback, a newsletter, and contact/sponsor intake.
+The GSP Hub is a Next.js App Router site for German Shorthaired Pointer owners and enthusiasts. It includes a Markdown directory, practical guides, a From the Field community wall, a merch storefront with waitlist fallback, a newsletter, and contact/sponsor intake.
 
 This v1 skeleton is ready to deploy on Vercel.
 
@@ -97,6 +97,7 @@ If a Payment Link is missing, the product page shows **Coming Soon — Join Drop
 - `/` homepage
 - `/directory`, `/directory/[category]`, `/directory/[category]/[slug]`
 - `/guides`, `/guides/[slug]`
+- `/community` — From the Field curated social posts
 - `/merch`, `/merch/[slug]`, `/merch#digital-products`
 - `/newsletter`
 - `/about`
