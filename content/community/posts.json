@@ -1,0 +1,48 @@
+[
+  {
+    "id": "sample-instagram-upland-point",
+    "platform": "instagram",
+    "url": "",
+    "authorHandle": "@sample.upland.gsp",
+    "title": "Staunch on a Georgia covey",
+    "caption": "Sample card for a German Shorthaired Pointer locked on point in broom sedge. Swap in a real public Instagram URL when a field photo is ready to feature.",
+    "location": "Georgia piedmont",
+    "tags": ["upland", "point", "field"],
+    "featured": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-tiktok-puppy-training",
+    "platform": "tiktok",
+    "url": "",
+    "authorHandle": "@sample.gsp.puppy",
+    "title": "Puppy place-board, ninety seconds",
+    "caption": "Sample slot for a short training clip: crate manners, a name game, or a first whistle sit. Paste a public TikTok URL to replace this preview.",
+    "tags": ["puppy", "training", "manners"],
+    "featured": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-x-trail-recall",
+    "platform": "x",
+    "url": "",
+    "authorHandle": "@sample.gsp.trails",
+    "title": "Recall before the truck door",
+    "caption": "Sample tip card: practice recall at the tailgate before a trail run, while the dog is still thinking, not after the first squirrel has already won.",
+    "location": "Trailhead",
+    "tags": ["recall", "trail", "training"],
+    "featured": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "sample-facebook-rescue-club",
+    "platform": "facebook",
+    "url": "",
+    "authorHandle": "Sample GSP Club",
+    "title": "Club night and rescue spotlight",
+    "caption": "Sample slot for a NAVHDA chapter, hunt club, or rescue post worth sharing with GSP people. Add a public Facebook URL when a real spotlight is ready.",
+    "tags": ["rescue", "club", "community"],
+    "featured": true,
+    "isPlaceholder": true
+  }
+]

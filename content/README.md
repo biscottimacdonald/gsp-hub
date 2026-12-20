@@ -25,6 +25,10 @@ Rules:
 
 Copy `guides/_TEMPLATE.md` into `guides/`. Include `quickAnswer` and `faq` in frontmatter so the page can render the summary box and FAQPage JSON-LD.
 
+## Community posts
+
+Curated Instagram, TikTok, X, and Facebook cards live in `community/posts.json`. See `community/README.md` for the five-line paste-a-URL workflow.
+
 ## Merch
 
 Apparel and digital products live in `merch/products.ts`, not Markdown. Set `stripePaymentLinkUrl` when a Stripe Payment Link exists. Leave it `null` to keep the waitlist fallback.

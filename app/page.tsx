@@ -6,13 +6,16 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { ProductArtwork } from "@/components/ProductArtwork";
 import { SponsorSlot } from "@/components/SponsorSlot";
 import { digitalProducts, getFeaturedMerch } from "@/content/merch/products";
+import { PLATFORM_LABELS } from "@/lib/community";
+import { getFeaturedCommunityPosts } from "@/lib/community-posts";
 import { getDirectoryCounts, getLatestGuides } from "@/lib/content";
 import { DIRECTORY_CATEGORIES } from "@/lib/site";
 
 export default async function HomePage() {
-  const [counts, guides] = await Promise.all([
+  const [counts, guides, communityPosts] = await Promise.all([
     getDirectoryCounts(),
     getLatestGuides(4),
+    getFeaturedCommunityPosts(4),
   ]);
   const featuredMerch = getFeaturedMerch(3);
 
@@ -130,6 +133,54 @@ export default async function HomePage() {
                 <p className="mt-2 text-sm leading-6 text-muted">
                   {guide.description}
                 </p>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-b border-stone-border bg-parchment">
+        <Container className="py-12">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
+                From the Field
+              </p>
+              <h2 className="mt-2 font-display text-3xl text-forest">
+                Community posts from GSP people
+              </h2>
+              <p className="mt-2 max-w-2xl text-muted">
+                Field points, puppy clips, trail notes, and club or rescue
+                spotlights. Sample slots stay empty until a real public post URL
+                is ready.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2 sm:items-end">
+              <Link href="/community" className="text-sm font-semibold text-forest">
+                Open the field wall
+              </Link>
+              <Link
+                href="/community#share-your-gsp"
+                className="text-sm font-semibold text-rust"
+              >
+                Submit a GSP post
+              </Link>
+            </div>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {communityPosts.map((post) => (
+              <Link
+                key={post.id}
+                href="/community"
+                className="rounded-xl border border-stone-border bg-white p-5 hover:border-forest"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wide text-rust">
+                  {PLATFORM_LABELS[post.platform]}
+                </p>
+                <h3 className="mt-2 font-display text-xl text-forest">
+                  {post.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{post.caption}</p>
               </Link>
             ))}
           </div>
