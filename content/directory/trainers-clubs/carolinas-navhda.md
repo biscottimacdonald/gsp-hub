@@ -19,4 +19,4 @@ Carolinas NAVHDA describes itself as a group dedicated to training the next gene
 
 The chapter's testing page says it typically holds tests on the third weekend in March and the third weekend in October, with details posted on its events calendar once tests are published. Test entries go through the NAVHDA member portal.
 
-GSP Hub is independent and is not affiliated with NAVHDA or the Carolinas Chapter.
+The GSP Hub is independent and is not affiliated with NAVHDA or the Carolinas Chapter.

@@ -1,4 +1,4 @@
-# GSP Hub content
+# The GSP Hub content
 
 Automated routines can add listings and guides by dropping Markdown files into this folder. Files that start with `_` are ignored by the site.
 

@@ -18,4 +18,4 @@ The Orthopedic Foundation for Animals (OFA) maintains a public database of canin
 
 OFA results are one part of a responsible breeding program. They do not replace a veterinary exam, a written contract, or meeting the parents. Search the public database by registered name when a breeder provides it.
 
-GSP Hub is independent and is not affiliated with OFA.
+The GSP Hub is independent and is not affiliated with OFA.

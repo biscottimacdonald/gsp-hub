@@ -20,7 +20,7 @@ export function Header() {
         >
           <Image
             src="/gsp-hub-logo.png"
-            alt="GSP Hub emblem"
+            alt="The GSP Hub emblem"
             width={64}
             height={64}
             className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16"

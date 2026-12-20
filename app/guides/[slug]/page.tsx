@@ -23,7 +23,7 @@ export async function generateMetadata({
     title: guide.title,
     description: guide.description,
     openGraph: {
-      title: `${guide.title} · GSP Hub`,
+      title: `${guide.title} · The GSP Hub`,
       description: guide.description,
       type: "article",
     },
@@ -47,8 +47,8 @@ export default async function GuidePage({
     description: guide.description,
     datePublished: guide.date,
     dateModified: guide.updated ?? guide.date,
-    author: { "@type": "Organization", name: "GSP Hub" },
-    publisher: { "@type": "Organization", name: "GSP Hub" },
+    author: { "@type": "Organization", name: "The GSP Hub" },
+    publisher: { "@type": "Organization", name: "The GSP Hub" },
     mainEntityOfPage: `${siteUrl}/guides/${guide.slug}`,
   };
   const faqLd = {

@@ -19,4 +19,4 @@ Mid-Atlantic German Shorthaired Pointer Rescue covers Maryland, Virginia, West V
 
 The site lists adoptable dogs, explains its surrender process, and accepts volunteer and foster applications. The GSPCA regional rescue directory names Mid-Atlantic GSP Rescue as the group for Delaware, Maryland, Virginia, and West Virginia.
 
-GSP Hub is independent and is not affiliated with Mid-Atlantic GSP Rescue.
+The GSP Hub is independent and is not affiliated with Mid-Atlantic GSP Rescue.

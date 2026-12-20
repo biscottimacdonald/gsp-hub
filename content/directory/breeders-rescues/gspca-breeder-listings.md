@@ -19,4 +19,4 @@ The German Shorthaired Pointer Club of America publishes a breeder listings page
 
 The GSPCA states that it accepts listings from its members in good faith and does not take responsibility for the quality, health, or reliability of any listed breeder. Treat the list as a starting point: ask for health clearances, review the contract, and confirm a take-back policy before committing to a puppy.
 
-GSP Hub is independent and is not affiliated with GSPCA.
+The GSP Hub is independent and is not affiliated with GSPCA.

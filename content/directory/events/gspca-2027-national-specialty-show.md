@@ -19,4 +19,4 @@ The 2027 German Shorthaired Pointer Club of America National Specialty Show is s
 
 The National Specialty is held once a year, usually in May, and showcases GSPs in conformation, obedience, agility, rally, sweepstakes, and futurity, along with the Top 25 Gala. It runs alongside the GSPCA Annual Meeting, with educational programs, health clinics, vendors, and auctions. The same page lists the 2028 National Specialty for Loveland, Colorado, with tentative dates of May 1-6, 2028.
 
-GSP Hub is independent and is not affiliated with GSPCA.
+The GSP Hub is independent and is not affiliated with GSPCA.

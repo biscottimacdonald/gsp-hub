@@ -19,4 +19,4 @@ The Florida Palmetto Chapter of NAVHDA is a nonprofit whose purpose follows NAVH
 
 Its events page lists past 2026 activities, including a fall test in Palm City and a snake avoidance clinic in Lake Wales. Check the chapter site for the current training and testing schedule.
 
-GSP Hub is independent and is not affiliated with NAVHDA or the Florida Palmetto Chapter.
+The GSP Hub is independent and is not affiliated with NAVHDA or the Florida Palmetto Chapter.

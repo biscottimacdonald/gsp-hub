@@ -17,4 +17,4 @@ The AKC Canine Health Foundation funds research on canine disease and shares edu
 
 This listing is a pointer to a national health resource, not a clinic. For a sick dog, call your veterinarian or an emergency hospital.
 
-GSP Hub is independent and is not affiliated with the AKC Canine Health Foundation.
+The GSP Hub is independent and is not affiliated with the AKC Canine Health Foundation.

@@ -19,4 +19,4 @@ The GSPCA maintains a GSP Rescue page with downloadable resources such as "On Ad
 
 The page notes that GSP rescue organizations now operate as their own entities, and that the GSPCA Breeder Guidelines state breeders will take back dogs they bred when a home doesn't work out. The regional list on the page is marked as current as of March 2023, so confirm that a listed group is still active before relying on it.
 
-GSP Hub is independent and is not affiliated with GSPCA.
+The GSP Hub is independent and is not affiliated with GSPCA.

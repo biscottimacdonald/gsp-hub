@@ -5,11 +5,11 @@ import { Container } from "@/components/Container";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Why GSP Hub exists, how listings are edited, and how affiliate links and sponsorships are handled.",
+    "Why The GSP Hub exists, how listings are edited, and how affiliate links and sponsorships are handled.",
   openGraph: {
-    title: "About GSP Hub",
+    title: "About The GSP Hub",
     description:
-      "Why GSP Hub exists, how listings are edited, and how affiliate links and sponsorships are handled.",
+      "Why The GSP Hub exists, how listings are edited, and how affiliate links and sponsorships are handled.",
   },
 };
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div className="prose-gsp mt-6 max-w-3xl">
           <h2>Mission</h2>
           <p>
-            GSP Hub exists to help German Shorthaired Pointer owners find clear
+            The GSP Hub exists to help German Shorthaired Pointer owners find clear
             training guidance, honest health reminders, and a directory they can
             actually use. The breed asks a lot of a household. The internet often
             answers with noise.
@@ -64,7 +64,7 @@ export default function AboutPage() {
             <Link href="/contact#sponsor">contact form</Link>.
           </p>
           <p>
-            GSP Hub is independent. It is not affiliated with the AKC, GSPCA,
+            The GSP Hub is independent. It is not affiliated with the AKC, GSPCA,
             NAVHDA, or any rescue.
           </p>
         </div>

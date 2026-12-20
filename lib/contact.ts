@@ -80,7 +80,7 @@ export async function submitContactInquiry(
     from,
     to,
     replyTo: email,
-    subject: `[GSP Hub] ${label} inquiry from ${name}`,
+    subject: `[The GSP Hub] ${label} inquiry from ${name}`,
     text: [
       `Name: ${name}`,
       `Email: ${email}`,

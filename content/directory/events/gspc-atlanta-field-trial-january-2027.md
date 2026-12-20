@@ -20,4 +20,4 @@ The German Shorthaired Pointer Club of Atlanta is listed as hosting an AKC-appro
 
 Entries are listed as open, closing January 18, 2027 at 5:00 PM Eastern. This club takes entries outside Bird Dog Stakes, so check the premium list for where to send your entry. Details come from the Bird Dog Stakes event listing, which draws on AKC event data.
 
-GSP Hub is independent and is not affiliated with this club or the AKC.
+The GSP Hub is independent and is not affiliated with this club or the AKC.

@@ -19,4 +19,4 @@ The Chattahoochee Chapter of NAVHDA serves the Chattahoochee River areas around 
 
 The chapter's training and testing take place at Beaver Pond Farm in Luthersville, Georgia. Its training calendar notes that the 2026 training season is over and the 2027 training calendar is TBD, starting March 2027. Its testing calendar lists a Spring Test (Utility, Gun Dog, and Natural Ability) with the date given as April 2027 TBD.
 
-GSP Hub is independent and is not affiliated with NAVHDA or the Chattahoochee Chapter.
+The GSP Hub is independent and is not affiliated with NAVHDA or the Chattahoochee Chapter.

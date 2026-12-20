@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Original GSP apparel and printable training products, structured for print-on-demand and Stripe Payment Links.",
   openGraph: {
-    title: "GSP Hub Merch",
+    title: "The GSP Hub Merch",
     description:
       "Original GSP apparel and printable training products, structured for print-on-demand and Stripe Payment Links.",
   },

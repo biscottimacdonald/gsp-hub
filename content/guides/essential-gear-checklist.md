@@ -14,7 +14,7 @@ faq:
     answer: "A GPS collar can help locate a wide-ranging dog, but it does not replace recall training. Add one when you regularly work off-lead in large cover."
   - question: "What should go in an upland vest?"
     answer: "Water, a whistle, waste bags or a bird-care plan, a basic first-aid kit, and room for birds if you hunt. Keep the load comfortable for a full walk."
-  - question: "Are affiliate links used on GSP Hub gear pages?"
+  - question: "Are affiliate links used on The GSP Hub gear pages?"
     answer: "Some gear listings may use affiliate links. Those links are labeled, and they do not determine ranking."
 ---
 
@@ -81,7 +81,7 @@ Upland season adds cover, birds, and longer walks.
 - Fashion harnesses that rub the shoulders of a running dog.
 - Tiny crates the adult dog will outgrow in a month.
 
-## How GSP Hub handles gear recommendations
+## How The GSP Hub handles gear recommendations
 
 Gear pages may include affiliate links later. If they do, the link will be labeled, and the recommendation still has to make sense for a GSP household. Read the directory gear category for starter listings, and treat placeholder products as unverified until a real product page is added.
 

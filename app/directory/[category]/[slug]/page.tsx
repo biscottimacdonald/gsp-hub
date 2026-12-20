@@ -28,7 +28,7 @@ export async function generateMetadata({
     title: entry.title,
     description: entry.summary,
     openGraph: {
-      title: `${entry.title} · GSP Hub`,
+      title: `${entry.title} · The GSP Hub`,
       description: entry.summary,
     },
   };

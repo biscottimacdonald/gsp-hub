@@ -1,4 +1,4 @@
-export const SITE_NAME = "GSP Hub";
+export const SITE_NAME = "The GSP Hub";
 export const SITE_TAGLINE =
   "Training, health, breeders, events, and gear for German Shorthaired Pointer people.";
 export const SITE_DESCRIPTION =

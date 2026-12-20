@@ -20,4 +20,4 @@ The German Shorthaired Pointer Club of North Carolina is listed as hosting an AK
 
 Entries are listed as open, closing January 10, 2027 at 7:00 AM Eastern. This club takes entries outside Bird Dog Stakes, so check the premium list for where to send your entry. Details come from the Bird Dog Stakes event listing, which draws on AKC event data.
 
-GSP Hub is independent and is not affiliated with this club or the AKC.
+The GSP Hub is independent and is not affiliated with this club or the AKC.

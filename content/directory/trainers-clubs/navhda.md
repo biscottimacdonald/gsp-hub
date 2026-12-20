@@ -19,4 +19,4 @@ NAVHDA is a North American organization focused on versatile hunting dogs, inclu
 
 NAVHDA chapters sponsor the Natural Ability Test, which evaluates the inherited abilities of young dogs; the Utility Preparatory Test; the Utility Test, which evaluates trained dogs in field and water work; and the Invitational. For many GSP owners, a nearby NAVHDA chapter is a practical way to find structured field work, handling practice, and people who understand a pointing dog. Confirm current chapter contacts and test dates on the official site.
 
-GSP Hub is independent and is not affiliated with NAVHDA.
+The GSP Hub is independent and is not affiliated with NAVHDA.
