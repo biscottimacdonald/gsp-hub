@@ -19,9 +19,21 @@ export default async function HomePage() {
   return (
     <main>
       <HeroCarousel>
-        <Container className="py-8 sm:py-14 lg:py-20">
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-            <div className="order-2 lg:order-1">
+        <Container className="py-8 sm:py-14 lg:py-16 xl:py-20">
+          <div className="grid items-center gap-8 lg:grid-cols-[auto_1fr] lg:gap-14">
+            <div className="flex justify-center lg:justify-start">
+              <Image
+                src="/gsp-hub-logo.png"
+                alt="GSP Hub emblem"
+                width={384}
+                height={384}
+                sizes="(min-width: 1280px) 384px, (min-width: 1024px) 320px, (min-width: 640px) 256px, 208px"
+                className="h-52 w-52 shrink-0 object-contain drop-shadow-2xl sm:h-64 sm:w-64 lg:h-80 lg:w-80 xl:h-96 xl:w-96"
+                preload
+                fetchPriority="high"
+              />
+            </div>
+            <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone">
                 For German Shorthaired Pointer people
               </p>
@@ -47,18 +59,6 @@ export default async function HomePage() {
                   Read Guides
                 </Link>
               </div>
-            </div>
-            <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
-              <Image
-                src="/gsp-hub-logo.png"
-                alt="GSP Hub emblem"
-                width={288}
-                height={288}
-                sizes="(min-width: 1024px) 288px, (min-width: 640px) 224px, 176px"
-                className="h-44 w-44 object-contain drop-shadow-[0_14px_28px_rgba(0,0,0,0.38)] sm:h-56 sm:w-56 lg:h-72 lg:w-72"
-                preload
-                fetchPriority="high"
-              />
             </div>
           </div>
         </Container>

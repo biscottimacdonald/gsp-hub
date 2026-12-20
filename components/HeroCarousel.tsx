@@ -112,11 +112,11 @@ export function HeroCarousel({ children }: HeroCarouselProps) {
           );
         })}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#1F3A2E]/88 via-[#1F3A2E]/68 to-[#1F3A2E]/50"
+          className="absolute inset-0 bg-gradient-to-r from-[#1F3A2E]/48 via-[#1F3A2E]/66 to-[#1F3A2E]/86"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#1F3A2E]/70 via-transparent to-[#1F3A2E]/25 lg:hidden"
+          className="absolute inset-0 bg-gradient-to-t from-[#1F3A2E]/72 via-transparent to-[#1F3A2E]/22 lg:hidden"
           aria-hidden="true"
         />
       </div>
