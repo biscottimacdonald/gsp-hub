@@ -19,4 +19,4 @@ German Shorthaired Pointer Rescue of North Texas, Inc., doing business as Texas 
 
 The rescue says that, as space permits, it covers all of Texas and also takes in dogs from Louisiana, which has no GSP rescue of its own. Its site lists available dogs and an adoption application. The GSPCA regional rescue directory names Texas GSP Rescue for Texas, Louisiana, and Oklahoma.
 
-GSP Hub is independent and is not affiliated with Texas GSP Rescue.
+The GSP Hub is independent and is not affiliated with Texas GSP Rescue.

@@ -20,4 +20,4 @@ The German Shorthaired Pointer Club of Middle Tennessee is a community dedicated
 
 The club hosts multiple events through the year, most of them AKC-sanctioned, including field trials, conformation, hunt tests, Fast CAT, CAT, scent work, and fetch. Many events welcome all pointing and versatile breeds, and some are open to all breeds. It also offers training and resource information.
 
-GSP Hub is independent and is not affiliated with this club, the AKC, or GSPCA.
+The GSP Hub is independent and is not affiliated with this club, the AKC, or GSPCA.

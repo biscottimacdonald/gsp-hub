@@ -19,4 +19,4 @@ Saluda River NAVHDA is a membership-based nonprofit and a chartered chapter of N
 
 The chapter invites people to its training days, NAVHDA tests, and annual seminars. Its testing page lists a 2027 spring test on March 12-14 and a fall test on November 12-14.
 
-GSP Hub is independent and is not affiliated with NAVHDA or the Saluda River Chapter.
+The GSP Hub is independent and is not affiliated with NAVHDA or the Saluda River Chapter.

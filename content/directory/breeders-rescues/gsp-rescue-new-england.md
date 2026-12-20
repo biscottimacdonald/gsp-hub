@@ -19,4 +19,4 @@ GSP Rescue New England is an all-volunteer organization committed to finding lov
 
 It is a foster-based rescue, so dogs stay in private foster homes and the group has no physical facility. Its dogs come from shelters or are surrendered by owners, and they are placed as indoor house pets with no guarantee of hunting ability. The GSPCA regional rescue directory names GSP Rescue of New England for the New England states.
 
-GSP Hub is independent and is not affiliated with GSP Rescue New England.
+The GSP Hub is independent and is not affiliated with GSP Rescue New England.

@@ -19,4 +19,4 @@ NAVHDA Natural Ability tests are run on young dogs and look at inherited hunting
 
 NAVHDA publishes a public test calendar listing upcoming chapter tests with dates, locations, and test secretaries: https://portal.navhda.us/public/reports/test-calender. Owners and handlers must be NAVHDA International members to enter. Confirm dates, eligibility, and entry deadlines with the hosting chapter.
 
-GSP Hub is independent and is not affiliated with NAVHDA.
+The GSP Hub is independent and is not affiliated with NAVHDA.

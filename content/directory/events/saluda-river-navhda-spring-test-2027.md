@@ -21,4 +21,4 @@ The Saluda River NAVHDA Chapter says it will hold its 2027 spring test on March 
 
 Entries are limited and taken first come, first served, and an entry counts as complete only when the test secretary has both the form and payment. Both owner and handler must be NAVHDA members, and dogs are eligible for Natural Ability up to and including the day they turn 16 months old.
 
-GSP Hub is independent and is not affiliated with NAVHDA or the Saluda River Chapter.
+The GSP Hub is independent and is not affiliated with NAVHDA or the Saluda River Chapter.

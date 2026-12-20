@@ -19,4 +19,4 @@ The German Shorthaired Pointer Club of America (GSPCA) is the American Kennel Cl
 
 Use the club's public resources to learn the breed standard, health expectations, and how to evaluate a breeder. A parent-club listing is not a guarantee that every advertised litter is well bred. Ask for health clearances, meet the dogs, and look for a breeder who will take a dog back.
 
-GSP Hub is independent and is not affiliated with GSPCA.
+The GSP Hub is independent and is not affiliated with GSPCA.

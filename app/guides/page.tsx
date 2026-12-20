@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Practical German Shorthaired Pointer guides for training, exercise, gear, and health.",
   openGraph: {
-    title: "GSP Hub Guides",
+    title: "The GSP Hub Guides",
     description:
       "Practical German Shorthaired Pointer guides for training, exercise, gear, and health.",
   },

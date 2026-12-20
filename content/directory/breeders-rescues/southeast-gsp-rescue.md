@@ -19,4 +19,4 @@ Southeast German Shorthaired Pointer Rescue (SEGSP Rescue) describes itself as a
 
 The rescue rehomes GSPs in need, promotes animal welfare and responsible breeding, and educates the public about the breed. Its site lists available dogs by state, has state coordinator pages, and accepts foster applications. The GSPCA regional rescue directory names Southeast GSP Rescue as the group for Alabama, Florida, Georgia, Mississippi, North Carolina, South Carolina, and Tennessee.
 
-GSP Hub is independent and is not affiliated with SEGSP Rescue.
+The GSP Hub is independent and is not affiliated with SEGSP Rescue.

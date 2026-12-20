@@ -24,7 +24,7 @@ export default async function HomePage() {
             <div className="flex justify-center lg:justify-start">
               <Image
                 src="/gsp-hub-logo.png"
-                alt="GSP Hub emblem"
+                alt="The GSP Hub emblem"
                 width={384}
                 height={384}
                 sizes="(min-width: 1280px) 384px, (min-width: 1024px) 320px, (min-width: 640px) 256px, 208px"
@@ -41,7 +41,7 @@ export default async function HomePage() {
                 A steady home base for training, health, community, and the field.
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-stone sm:text-lg">
-                GSP Hub gathers practical guides, a growing directory of breeders,
+                The GSP Hub gathers practical guides, a growing directory of breeders,
                 rescues, trainers, and events, and field-ready merch — without the
                 noise.
               </p>

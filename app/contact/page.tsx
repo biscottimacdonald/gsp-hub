@@ -5,11 +5,11 @@ import { Container } from "@/components/Container";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact GSP Hub about sponsor slots, directory submissions, merch collaborations, or general questions.",
+    "Contact The GSP Hub about sponsor slots, directory submissions, merch collaborations, or general questions.",
   openGraph: {
-    title: "Contact GSP Hub",
+    title: "Contact The GSP Hub",
     description:
-      "Contact GSP Hub about sponsor slots, directory submissions, merch collaborations, or general questions.",
+      "Contact The GSP Hub about sponsor slots, directory submissions, merch collaborations, or general questions.",
   },
 };
 

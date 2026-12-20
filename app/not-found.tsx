@@ -6,7 +6,7 @@ export default function NotFound() {
     <Container className="py-20">
       <h1 className="font-display text-4xl text-forest">Page not found</h1>
       <p className="mt-3 max-w-xl text-muted">
-        That trail does not lead anywhere on GSP Hub. Head back to the directory
+        That trail does not lead anywhere on The GSP Hub. Head back to the directory
         or the guides.
       </p>
       <div className="mt-6 flex gap-3">

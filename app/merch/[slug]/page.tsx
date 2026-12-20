@@ -23,7 +23,7 @@ export async function generateMetadata({
     title: product.name,
     description: product.description,
     openGraph: {
-      title: `${product.name} · GSP Hub`,
+      title: `${product.name} · The GSP Hub`,
       description: product.description,
     },
   };

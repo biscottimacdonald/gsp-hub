@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Find GSP breeders, rescues, trainers, clubs, events, gear, and health resources.",
   openGraph: {
-    title: "GSP Hub Directory",
+    title: "The GSP Hub Directory",
     description:
       "Find GSP breeders, rescues, trainers, clubs, events, gear, and health resources.",
   },

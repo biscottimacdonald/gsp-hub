@@ -12,7 +12,7 @@ export function Footer() {
             <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-parchment">
               <Image
                 src="/gsp-hub-logo.png"
-                alt="GSP Hub emblem"
+                alt="The GSP Hub emblem"
                 width={56}
                 height={56}
                 className="h-14 w-14 object-contain"
@@ -54,7 +54,7 @@ export function Footer() {
       </div>
       <div className="border-t border-forest-mid">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-stone sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© GSP Hub. Independent and unofficial.</p>
+          <p>© {SITE_NAME}. Independent and unofficial.</p>
           <p>
             Affiliate disclosure: some gear links may earn a commission. We label
             those links and never sell a ranking.{" "}

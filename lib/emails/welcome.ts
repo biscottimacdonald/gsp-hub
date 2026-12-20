@@ -22,12 +22,12 @@ export function renderWelcomeEmail(
   const siteUrl = (input.siteUrl ?? "https://gsphub.example").replace(/\/$/, "");
   const greetingName = input.email ? input.email.split("@")[0] : "there";
 
-  const subject = "Welcome to GSP Hub — field notes for versatile dogs";
+  const subject = "Welcome to The GSP Hub — field notes for versatile dogs";
 
   const text = [
     `Hi ${greetingName},`,
     "",
-    "Welcome to GSP Hub. This is a practical home base for German Shorthaired Pointer owners and enthusiasts.",
+    "Welcome to The GSP Hub. This is a practical home base for German Shorthaired Pointer owners and enthusiasts.",
     "",
     "Here is what you can expect:",
     "- Training notes that respect a GSP's need for work, not just miles.",
@@ -42,9 +42,9 @@ export function renderWelcomeEmail(
     "If you ever want a listing corrected, a resource added, or a sponsorship conversation, reply or use the contact form.",
     "",
     "Glad you are here.",
-    "GSP Hub",
+    "The GSP Hub",
     "",
-    "You are receiving this because you asked for GSP Hub updates. You can unsubscribe at any time.",
+    "You are receiving this because you asked for updates from The GSP Hub. You can unsubscribe at any time.",
   ].join("\n");
 
   const html = `<!DOCTYPE html>
@@ -61,14 +61,14 @@ export function renderWelcomeEmail(
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid ${STONE};">
             <tr>
               <td style="background:${FOREST};padding:28px 32px;">
-                <p style="margin:0;color:${CREAM};font-family:Arial,Helvetica,sans-serif;letter-spacing:0.16em;font-size:12px;text-transform:uppercase;">GSP Hub</p>
+                <p style="margin:0;color:${CREAM};font-family:Arial,Helvetica,sans-serif;letter-spacing:0.16em;font-size:12px;text-transform:uppercase;">The GSP Hub</p>
                 <h1 style="margin:10px 0 0;color:${CREAM};font-size:28px;line-height:1.25;font-weight:normal;">Welcome to the field notes.</h1>
               </td>
             </tr>
             <tr>
               <td style="padding:32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:${INK};">
                 <p style="margin:0 0 16px;">Hi ${escapeHtml(greetingName)},</p>
-                <p style="margin:0 0 16px;">Thanks for joining GSP Hub. This list is for people who live with German Shorthaired Pointers: the training, the health questions, the weekend miles, and the quiet work of raising a steady dog.</p>
+                <p style="margin:0 0 16px;">Thanks for joining The GSP Hub. This list is for people who live with German Shorthaired Pointers: the training, the health questions, the weekend miles, and the quiet work of raising a steady dog.</p>
                 <p style="margin:0 0 16px;">You can expect practical notes, not hype:</p>
                 <ul style="margin:0 0 20px;padding-left:20px;color:${INK};">
                   <li style="margin-bottom:8px;">Training that pairs physical work with scent, steadiness, and manners.</li>
@@ -86,7 +86,7 @@ export function renderWelcomeEmail(
             </tr>
             <tr>
               <td style="padding:20px 32px;background:${STONE};font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:${MUTED};">
-                You asked for GSP Hub updates. You can unsubscribe at any time. GSP Hub is an independent resource and is not affiliated with the AKC, GSPCA, or NAVHDA.
+                You asked for updates from The GSP Hub. You can unsubscribe at any time. The GSP Hub is an independent resource and is not affiliated with the AKC, GSPCA, or NAVHDA.
               </td>
             </tr>
           </table>

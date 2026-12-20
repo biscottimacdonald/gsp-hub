@@ -19,4 +19,4 @@ AKC Pointing Breed Hunting Tests are non-competitive, pass/fail tests that asses
 
 GSP clubs across the country host hunt tests throughout the year. Dates, grounds, and entry rules change, so use the official AKC pointing breed hunt test pages and the hosting club's premium list before you enter.
 
-GSP Hub is independent and is not affiliated with the American Kennel Club.
+The GSP Hub is independent and is not affiliated with the American Kennel Club.

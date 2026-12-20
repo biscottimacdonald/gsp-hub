@@ -7,11 +7,11 @@ import { WelcomeEmailPreview } from "@/components/WelcomeEmailPreview";
 export const metadata: Metadata = {
   title: "Newsletter",
   description:
-    "Join GSP Hub field notes for training, health, directory updates, and merch drops.",
+    "Join The GSP Hub field notes for training, health, directory updates, and merch drops.",
   openGraph: {
-    title: "GSP Hub Newsletter",
+    title: "The GSP Hub Newsletter",
     description:
-      "Join GSP Hub field notes for training, health, directory updates, and merch drops.",
+      "Join The GSP Hub field notes for training, health, directory updates, and merch drops.",
   },
 };
 

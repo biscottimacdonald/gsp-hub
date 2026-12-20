@@ -20,4 +20,4 @@ Mid-South NAVHDA is the local NAVHDA chapter that serves a large part of the Sou
 
 Its site lists Covington, GA and Andersonville, GA as chapter locations. Check the chapter's upcoming tests and events page for the current schedule.
 
-GSP Hub is independent and is not affiliated with NAVHDA or the Mid-South Chapter.
+The GSP Hub is independent and is not affiliated with NAVHDA or the Mid-South Chapter.
