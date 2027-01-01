@@ -1,3 +1,7 @@
+import { renderEmailFooter } from "@/lib/emails/footer";
+import { PUBLIC_SITE_URL } from "@/lib/site";
+import { getUnsubscribePageUrl } from "@/lib/unsubscribe";
+
 export type WelcomeEmailInput = {
   email?: string;
   siteUrl?: string;
@@ -21,6 +25,13 @@ export function renderWelcomeEmail(
 ): RenderedEmail {
   const siteUrl = (input.siteUrl ?? "https://gsphub.example").replace(/\/$/, "");
   const greetingName = input.email ? input.email.split("@")[0] : "there";
+  const unsubscribeUrl =
+    (input.email ? getUnsubscribePageUrl(input.email, siteUrl) : null) ??
+    `${siteUrl}/unsubscribe`;
+  const footer = renderEmailFooter({
+    unsubscribeUrl,
+    siteUrl: PUBLIC_SITE_URL,
+  });
 
   const subject = "Welcome to The GSP Hub — field notes for versatile dogs";
 
@@ -44,7 +55,9 @@ export function renderWelcomeEmail(
     "Glad you are here.",
     "The GSP Hub",
     "",
-    "You are receiving this because you asked for updates from The GSP Hub. You can unsubscribe at any time.",
+    `You are receiving this because you asked for updates from The GSP Hub. You can unsubscribe at any time: ${unsubscribeUrl}`,
+    "",
+    footer.text,
   ].join("\n");
 
   const html = `<!DOCTYPE html>
@@ -86,7 +99,8 @@ export function renderWelcomeEmail(
             </tr>
             <tr>
               <td style="padding:20px 32px;background:${STONE};font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:${MUTED};">
-                You asked for updates from The GSP Hub. You can unsubscribe at any time. The GSP Hub is an independent resource and is not affiliated with the AKC, GSPCA, or NAVHDA.
+                <p style="margin:0 0 12px;">You asked for updates from The GSP Hub. <a href="${escapeHtml(unsubscribeUrl)}" style="color:${FOREST};">You can unsubscribe at any time</a>. The GSP Hub is an independent resource and is not affiliated with the AKC, GSPCA, or NAVHDA.</p>
+                ${footer.html}
               </td>
             </tr>
           </table>
