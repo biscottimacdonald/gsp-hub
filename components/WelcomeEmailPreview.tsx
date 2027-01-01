@@ -14,8 +14,7 @@ export function WelcomeEmailPreview() {
       </p>
       <h2 className="mt-2 font-display text-2xl text-forest">{email.subject}</h2>
       <p className="mt-2 text-sm text-muted">
-        This is the exact welcome copy the site will send once Resend is
-        connected. Until then, signups stay in preview mode.
+        This is the welcome note new subscribers receive.
       </p>
       <div className="mt-4 overflow-hidden rounded-lg border border-stone-border">
         <iframe
