@@ -1,6 +1,7 @@
 ---
 title: "North American Versatile Hunting Dog Association (NAVHDA)"
 slug: "navhda"
+audience: "field"
 category: "trainers-clubs"
 summary: "A membership organization for versatile hunting dogs, known for Natural Ability, Gun Dog, and Utility testing and local chapters."
 region: "National"

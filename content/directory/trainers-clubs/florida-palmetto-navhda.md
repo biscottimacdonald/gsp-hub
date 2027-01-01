@@ -1,6 +1,7 @@
 ---
 title: "Florida Palmetto Chapter of NAVHDA"
 slug: "florida-palmetto-navhda"
+audience: "field"
 category: "trainers-clubs"
 summary: "A Florida NAVHDA chapter that holds educational activities, training sessions, and NAVHDA-sanctioned tests."
 region: "Southeast"

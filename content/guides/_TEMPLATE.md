@@ -5,6 +5,7 @@ description: "SEO description, one or two sentences."
 date: "2026-12-19"
 updated: "2026-12-19"
 category: "Training"
+audience: "both" # owners | field | both
 featured: false
 quickAnswer: "Two to four sentences that answer the searcher's question immediately."
 faq:

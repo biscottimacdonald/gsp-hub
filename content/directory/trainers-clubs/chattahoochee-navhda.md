@@ -1,6 +1,7 @@
 ---
 title: "Chattahoochee Chapter of NAVHDA"
 slug: "chattahoochee-navhda"
+audience: "field"
 category: "trainers-clubs"
 summary: "A NAVHDA chapter serving southern Georgia, northern Florida, western South Carolina, and southern Alabama, with training days and spring testing in Luthersville, GA."
 region: "Southeast"

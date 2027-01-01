@@ -8,6 +8,7 @@ import {
   asStringArray,
   markdownToHtml,
 } from "@/lib/markdown";
+import { parseAudience, type Audience } from "@/lib/audience";
 import {
   DIRECTORY_CATEGORIES,
   DIRECTORY_REGIONS,
@@ -74,6 +75,7 @@ export async function getDirectoryEntries(): Promise<DirectoryEntry[]> {
         location: asString(data.location) || undefined,
         website: asString(data.website) || undefined,
         tags: asStringArray(data.tags),
+        audience: parseAudience(data.audience),
         isPlaceholder: asBoolean(data.isPlaceholder),
         featured: asBoolean(data.featured),
         affiliateUrl: asString(data.affiliateUrl) || undefined,
@@ -139,6 +141,7 @@ export async function getGuides(): Promise<Guide[]> {
       date: asString(data.date),
       updated: asString(data.updated) || undefined,
       category: asString(data.category, "Guide"),
+      audience: parseAudience(data.audience),
       quickAnswer: asString(data.quickAnswer),
       faq: parseFaq(data.faq),
       featured: asBoolean(data.featured),
@@ -155,7 +158,44 @@ export async function getGuide(slug: string): Promise<Guide | undefined> {
   return guides.find((guide) => guide.slug === slug);
 }
 
-export async function getLatestGuides(limit = 4): Promise<Guide[]> {
+export async function getGuidesByAudience(
+  audience: Audience,
+): Promise<Guide[]> {
   const guides = await getGuides();
-  return guides.slice(0, limit);
+  return guides.filter(
+    (guide) => guide.audience === audience || guide.audience === "both",
+  );
+}
+
+export async function getDirectoryEntriesByAudience(
+  audience: Audience,
+): Promise<DirectoryEntry[]> {
+  const entries = await getDirectoryEntries();
+  return entries.filter(
+    (entry) => entry.audience === audience || entry.audience === "both",
+  );
+}
+
+export async function getHomepageGuides(limit = 4): Promise<Guide[]> {
+  const guides = await getGuides();
+  const ownerGuides = guides.filter((guide) => guide.audience === "owners");
+  const sharedOrField = guides.filter((guide) => guide.audience !== "owners");
+  const mixed: Guide[] = [];
+  const half = Math.ceil(limit / 2);
+
+  for (let index = 0; index < half; index += 1) {
+    if (ownerGuides[index]) mixed.push(ownerGuides[index]);
+    if (sharedOrField[index] && mixed.length < limit) {
+      mixed.push(sharedOrField[index]);
+    }
+  }
+
+  if (mixed.length < limit) {
+    for (const guide of guides) {
+      if (mixed.length >= limit) break;
+      if (!mixed.some((item) => item.slug === guide.slug)) mixed.push(guide);
+    }
+  }
+
+  return mixed.slice(0, limit);
 }

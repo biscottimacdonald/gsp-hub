@@ -34,9 +34,11 @@ export default function AboutPage() {
           <h2>Why this site exists</h2>
           <p>
             GSPs are versatile hunting dogs with a high need for work, scent, and
-            structure. New owners need a first-year map. Experienced owners need
-            a cleaner way to find clubs, events, and gear. This site is built as
-            that map: guides, listings, and a short newsletter.
+            structure. People who simply live with a GSP need a home-life map:
+            puppies, manners, yards, travel, and health. People who hunt, trial,
+            breed, or rescue need a cleaner way to find clubs, events, and gear.
+            This site is built as both maps: guides, listings, and a short
+            newsletter.
           </p>
           <h2>Editorial standards</h2>
           <ul>

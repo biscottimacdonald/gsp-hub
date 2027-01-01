@@ -1,6 +1,7 @@
 ---
 title: "Texas GSP Rescue"
 slug: "texas-gsp-rescue"
+audience: "both"
 category: "breeders-rescues"
 summary: "A foster-based 501(c)(3) GSP rescue covering Texas and, as space permits, Louisiana."
 region: "Southwest"

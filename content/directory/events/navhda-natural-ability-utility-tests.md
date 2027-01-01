@@ -1,6 +1,7 @@
 ---
 title: "NAVHDA Natural Ability, Gun Dog, and Utility Tests"
 slug: "navhda-natural-ability-utility-tests"
+audience: "field"
 category: "events"
 summary: "NAVHDA field tests that evaluate natural hunting ability in young dogs and trained performance in mature versatile dogs, hosted by chapters across North America."
 region: "National"

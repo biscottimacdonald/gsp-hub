@@ -1,6 +1,7 @@
 ---
 title: "AKC Canine Health Foundation"
 slug: "akc-canine-health-foundation"
+audience: "both"
 category: "health-training"
 summary: "A nonprofit that funds canine health research and publishes owner-facing information on disease, prevention, and breed health."
 location: "National"

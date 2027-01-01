@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AudienceBadge } from "@/components/AudienceBadge";
 import { PlaceholderBadge } from "@/components/PlaceholderBadge";
 import { getCategoryMeta } from "@/lib/site";
 import type { DirectoryEntry } from "@/lib/types";
@@ -15,6 +16,7 @@ export function DirectoryCard({ entry }: { entry: DirectoryEntry }) {
         {entry.region ? (
           <span className="text-xs text-muted">{entry.region}</span>
         ) : null}
+        <AudienceBadge audience={entry.audience} />
         {entry.isPlaceholder ? <PlaceholderBadge /> : null}
       </div>
       <h3 className="mt-3 font-display text-xl text-forest">

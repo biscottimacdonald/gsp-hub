@@ -1,6 +1,7 @@
 ---
 title: "GSPCA Breeder Listings"
 slug: "gspca-breeder-listings"
+audience: "both"
 category: "breeders-rescues"
 summary: "The GSPCA's state-by-state list of member breeders, noting health testing and the activities each breeder participates in."
 region: "National"

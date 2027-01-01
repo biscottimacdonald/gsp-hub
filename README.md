@@ -123,6 +123,8 @@ If a Payment Link is missing, the product page shows **Coming soon** and a newsl
 ## Project map
 
 - `/` homepage
+- `/owners` everyday-owner landing page
+- `/field` hunt, trial, breed, and rescue landing page
 - `/directory`, `/directory/[category]`, `/directory/[category]/[slug]`
 - `/guides`, `/guides/[slug]`
 - `/community` — From the Field curated social posts

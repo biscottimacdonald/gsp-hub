@@ -1,6 +1,7 @@
 ---
 title: "Gulf Coast German Shorthaired Pointer Club Field Trial (January 2-3, 2027)"
 slug: "gulf-coast-gspc-field-trial-january-2027"
+audience: "field"
 category: "events"
 summary: "An AKC-approved pointing breed field trial hosted by the Gulf Coast GSP Club, January 2-3, 2027, in Hubbard, TX, closing December 30, 2026."
 region: "Southwest"

@@ -1,6 +1,7 @@
 ---
 title: "GSPCA GSP Rescue Resources and Regional Rescue Directory"
 slug: "gspca-rescue-resources"
+audience: "both"
 category: "breeders-rescues"
 summary: "The GSPCA rescue page, with adoption guidance and a state-by-state directory of regional GSP rescue groups."
 region: "National"

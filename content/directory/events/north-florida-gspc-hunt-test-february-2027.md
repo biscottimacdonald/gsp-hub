@@ -1,6 +1,7 @@
 ---
 title: "North Florida GSP Club AKC Hunt Tests (February 27-28, 2027)"
 slug: "north-florida-gspc-hunt-test-february-2027"
+audience: "field"
 category: "events"
 summary: "Two AKC-approved pointing breed hunt tests hosted by the North Florida German Shorthaired Pointer Club, February 27-28, 2027, in Paisley, FL."
 region: "Southeast"

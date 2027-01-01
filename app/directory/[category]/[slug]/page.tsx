@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AffiliateBanner } from "@/components/AffiliateBanner";
+import { AudienceBadge } from "@/components/AudienceBadge";
 import { Container } from "@/components/Container";
 import { PlaceholderBadge } from "@/components/PlaceholderBadge";
 import { getDirectoryEntries, getDirectoryEntry } from "@/lib/content";
@@ -66,6 +67,7 @@ export default async function DirectoryListingPage({
               {entry.region}
             </span>
           ) : null}
+          <AudienceBadge audience={entry.audience} />
           {entry.isPlaceholder ? <PlaceholderBadge /> : null}
         </div>
         <h1 className="mt-3 font-display text-4xl text-forest">{entry.title}</h1>

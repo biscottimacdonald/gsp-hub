@@ -1,6 +1,7 @@
 ---
 title: "German Shorthaired Pointer Club of North Carolina Field Trial (January 14-17, 2027)"
 slug: "gspc-north-carolina-field-trial-january-2027"
+audience: "field"
 category: "events"
 summary: "An AKC-approved pointing breed field trial hosted by the GSP Club of North Carolina, January 14-17, 2027, in Camden, SC."
 region: "Southeast"

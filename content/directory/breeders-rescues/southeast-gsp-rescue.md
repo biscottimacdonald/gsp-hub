@@ -1,6 +1,7 @@
 ---
 title: "Southeast German Shorthaired Pointer Rescue (SEGSP Rescue)"
 slug: "southeast-gsp-rescue"
+audience: "both"
 category: "breeders-rescues"
 summary: "A volunteer-run 501(c)(3) GSP rescue serving Alabama, Florida, Georgia, Mississippi, North Carolina, South Carolina, and Tennessee."
 region: "Southeast"

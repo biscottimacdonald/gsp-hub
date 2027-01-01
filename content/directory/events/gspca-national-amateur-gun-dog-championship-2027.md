@@ -1,6 +1,7 @@
 ---
 title: "GSPCA National Amateur Gun Dog Championship (April 30-May 2, 2027)"
 slug: "gspca-national-amateur-gun-dog-championship-2027"
+audience: "field"
 category: "events"
 summary: "The German Shorthaired Pointer Club of America's 2027 National Amateur Gun Dog Championship, April 30-May 2, 2027, at Wasatch Wing and Clay in Cedar Fort, UT."
 region: "National"
