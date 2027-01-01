@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
 import { JsonLd } from "@/components/JsonLd";
 import { getGuide, getGuides } from "@/lib/content";
+import { MERCH_ENABLED } from "@/lib/merch";
 import { getSiteUrl } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -110,13 +111,15 @@ export default async function GuidePage({
           </section>
         ) : null}
 
-        <p className="mt-10 text-sm text-muted">
-          Want a printable companion? Browse the{" "}
-          <Link href="/merch#digital-products" className="text-forest underline">
-            digital products
-          </Link>
-          .
-        </p>
+        {MERCH_ENABLED ? (
+          <p className="mt-10 text-sm text-muted">
+            Want a printable companion? Browse the{" "}
+            <Link href="/merch#digital-products" className="text-forest underline">
+              digital products
+            </Link>
+            .
+          </p>
+        ) : null}
       </Container>
     </main>
   );

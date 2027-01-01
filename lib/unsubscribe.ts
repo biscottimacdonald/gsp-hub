@@ -105,10 +105,10 @@ export async function unsubscribeContact(
 
   if (!process.env.RESEND_API_KEY) {
     return {
-      ok: true,
+      ok: false,
       mode: "preview",
       message:
-        "Preview mode: this unsubscribe link is valid. Connect RESEND_API_KEY to update the live contact list.",
+        "We could not update your subscription right now. Please try the link again later, or email hello@thegsphub.com and we will remove you.",
     };
   }
 

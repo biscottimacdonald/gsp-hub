@@ -10,10 +10,10 @@ export function WaitlistForm({
   return (
     <div className="rounded-lg border border-stone-border bg-stone p-4">
       <p className="text-sm font-semibold text-forest">
-        Coming Soon — Join Drop Waitlist
+        Coming soon
       </p>
       <p className="mt-1 text-sm text-muted">
-        Leave your email and we will note interest in {productName}.
+        Join the newsletter to hear first when {productName} is available.
       </p>
       <div className="mt-3">
         <NewsletterForm

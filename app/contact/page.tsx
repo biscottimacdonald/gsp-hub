@@ -5,11 +5,11 @@ import { Container } from "@/components/Container";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact The GSP Hub about sponsor slots, directory submissions, merch collaborations, or general questions.",
+    "Contact The GSP Hub about sponsorships, directory submissions, merch collaborations, or general questions.",
   openGraph: {
     title: "Contact The GSP Hub",
     description:
-      "Contact The GSP Hub about sponsor slots, directory submissions, merch collaborations, or general questions.",
+      "Contact The GSP Hub about sponsorships, directory submissions, merch collaborations, or general questions.",
   },
 };
 
@@ -24,7 +24,7 @@ export default function ContactPage() {
           Sponsor, submit, or say hello
         </h1>
         <p className="mt-3 max-w-3xl text-muted">
-          Use this form for sponsor slots, directory submissions, merch
+          Use this form for sponsorships, directory submissions, merch
           collaborations, or general notes. We will reply by email.
         </p>
 
@@ -36,7 +36,7 @@ export default function ContactPage() {
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
             Featured sponsor cards and weekly issue sponsorships are available.
             Sponsorship does not change directory ranking or guide conclusions.
-            Choose “Sponsor Slot” below.
+            Choose “Sponsorship” below.
           </p>
         </section>
 

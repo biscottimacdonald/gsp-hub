@@ -42,9 +42,7 @@ export default function AboutPage() {
           <ul>
             <li>National organizations are described from public, general facts.</li>
             <li>
-              Sample local listings are marked as starter listings until they are
-              verified. We do not invent phone numbers or present unverified
-              contacts as confirmed.
+              Our directory points to public information from breed clubs, rescues, and other organizations. General gear entries describe what to look for rather than endorsing a specific product.
             </li>
             <li>
               Health pages are educational. They are not a substitute for a
@@ -58,9 +56,7 @@ export default function AboutPage() {
           <h2>Affiliate and sponsorship transparency</h2>
           <p>
             Some gear listings may use affiliate links. Those links are labeled.
-            A commission never buys a ranking. Sponsor slots are marked as
-            sponsor slots and live separately from directory order. If you want
-            to sponsor a slot or an issue, use the{" "}
+            A commission never buys a ranking. Sponsored sections are clearly marked and kept separate from directory order. If you want to sponsor the site or a newsletter issue, use the{" "}
             <Link href="/contact#sponsor">contact form</Link>.
           </p>
           <p>

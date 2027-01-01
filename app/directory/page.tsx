@@ -30,8 +30,7 @@ export default async function DirectoryPage() {
         </h1>
         <p className="mt-3 max-w-3xl text-muted">
           Search the listings, filter by category, and narrow Breeders &
-          Rescues by region. Remaining placeholder entries are marked until they
-          are verified.
+          Rescues by region. Gear entries give general guidance to help you choose what suits you and your dog.
         </p>
         <div className="mt-8">
           <SponsorSlot />

@@ -116,12 +116,8 @@ export function CommunityLiveFeed({
             Live feed
           </p>
           <h2 className="mt-2 font-display text-2xl text-forest">
-            Instagram from Behold
+            Latest on Instagram
           </h2>
-          <p className="mt-2 text-sm leading-6 text-muted">
-            This grid updates from the connected Behold feed. Layout and filters
-            stay in the Behold dashboard.
-          </p>
           <div ref={beholdHostRef} className="mt-4 min-h-40" />
         </section>
       ) : null}
@@ -132,12 +128,8 @@ export function CommunityLiveFeed({
             Live feed
           </p>
           <h2 className="mt-2 font-display text-2xl text-forest">
-            Social posts from Curator.io
+            Latest social posts
           </h2>
-          <p className="mt-2 text-sm leading-6 text-muted">
-            This wall updates from the connected Curator.io feed after social
-            handles are claimed.
-          </p>
           <div id="curator-feed" className="mt-4 min-h-40">
             <a
               href="https://curator.io"
@@ -151,31 +143,5 @@ export function CommunityLiveFeed({
         </section>
       ) : null}
     </div>
-  );
-}
-
-export function CommunityFeedSetupCard() {
-  return (
-    <aside className="rounded-xl border border-stone-border bg-stone p-5">
-      <h2 className="font-display text-2xl text-forest">
-        Connect a live field feed
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
-        After Instagram, TikTok, Facebook, or X handles are claimed, a free
-        Curator.io or Behold feed can fill this page automatically. Add{" "}
-        <code className="rounded bg-white px-1 py-0.5 text-forest">
-          NEXT_PUBLIC_CURATOR_FEED_ID
-        </code>{" "}
-        or{" "}
-        <code className="rounded bg-white px-1 py-0.5 text-forest">
-          NEXT_PUBLIC_BEHOLD_FEED_ID
-        </code>{" "}
-        to the site environment, or paste public post URLs into{" "}
-        <code className="rounded bg-white px-1 py-0.5 text-forest">
-          content/community/posts.json
-        </code>
-        .
-      </p>
-    </aside>
   );
 }

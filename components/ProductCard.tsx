@@ -26,7 +26,7 @@ export function ProductCard({ product }: { product: MerchProduct }) {
             href={checkoutUrl}
             className="inline-flex rounded-md bg-rust px-4 py-2 text-sm font-semibold text-white"
           >
-            Buy with Stripe
+            Buy now
           </a>
         ) : (
           <WaitlistForm productSlug={product.slug} productName={product.name} />

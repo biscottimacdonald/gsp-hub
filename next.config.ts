@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { MERCH_ENABLED } from "./lib/merch";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -10,6 +11,29 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [
+      {
+        source: "/directory/health-training/regional-gsp-rehab-starter",
+        destination: "/directory/health-training",
+        permanent: false,
+      },
+      ...(!MERCH_ENABLED
+        ? [
+            {
+              source: "/merch",
+              destination: "/",
+              permanent: false,
+            },
+            {
+              source: "/merch/:path*",
+              destination: "/",
+              permanent: false,
+            },
+          ]
+        : []),
+    ];
   },
   outputFileTracingIncludes: {
     "/*": ["./content/**/*"],

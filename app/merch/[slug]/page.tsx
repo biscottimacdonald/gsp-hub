@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Container } from "@/components/Container";
 import { ProductArtwork } from "@/components/ProductArtwork";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { getMerchProduct, merchProducts } from "@/content/merch/products";
+import { MERCH_ENABLED } from "@/lib/merch";
 import { getStripePaymentLink } from "@/lib/payments";
 
 export async function generateStaticParams() {
@@ -34,6 +35,8 @@ export default async function MerchProductPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  if (!MERCH_ENABLED) redirect("/");
+
   const { slug } = await params;
   const product = getMerchProduct(slug);
   if (!product) notFound();
@@ -70,23 +73,14 @@ export default async function MerchProductPage({
                 <dt className="font-semibold text-forest">Colors</dt>
                 <dd className="text-muted">{product.colors.join(", ")}</dd>
               </div>
-              <div>
-                <dt className="font-semibold text-forest">POD</dt>
-                <dd className="text-muted">
-                  {product.podProvider} · {product.podSku}
-                </dd>
-              </div>
             </dl>
-            <p className="mt-4 text-sm leading-6 text-muted">
-              {product.designNotes}
-            </p>
             <div className="mt-6">
               {checkoutUrl ? (
                 <a
                   href={checkoutUrl}
                   className="inline-flex rounded-md bg-rust px-4 py-2 text-sm font-semibold text-white"
                 >
-                  Buy with Stripe
+                  Buy now
                 </a>
               ) : (
                 <WaitlistForm

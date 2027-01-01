@@ -39,16 +39,6 @@ function CommunityCard({ post }: { post: CommunityPost }) {
         <span className="rounded-full bg-forest px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-parchment">
           {platformLabel}
         </span>
-        {post.isPlaceholder ? (
-          <>
-            <span className="rounded-full border border-stone-border bg-stone px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-              Example slot
-            </span>
-            <span className="text-[11px] text-muted">
-              Sample slot — ready for a real post URL
-            </span>
-          </>
-        ) : null}
       </div>
 
       <h3 className="mt-3 font-display text-2xl text-forest">{post.title}</h3>
@@ -106,7 +96,7 @@ function CommunityCard({ post }: { post: CommunityPost }) {
         </div>
       ) : (
         <p className="mt-4 text-sm text-muted">
-          This preview is waiting on a real public post.{" "}
+          Share a moment with your own dog.{" "}
           <a href="#share-your-gsp" className="font-semibold text-forest underline">
             Submit a GSP post
           </a>
@@ -124,6 +114,26 @@ export function CommunityFeed({ posts }: { posts: CommunityPost[] }) {
     if (filter === "all") return posts;
     return posts.filter((post) => post.platform === filter);
   }, [filter, posts]);
+
+  if (posts.length === 0) {
+    return (
+      <div className="rounded-xl border border-stone-border bg-white p-5">
+        <h2 className="font-display text-2xl text-forest">
+          Be the first to share your GSP
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-muted">
+          Our first community posts are coming soon. Send us a public photo or
+          video of your dog, and we will review it for From the Field.
+        </p>
+        <a
+          href="#share-your-gsp"
+          className="mt-3 inline-block text-sm font-semibold text-rust underline"
+        >
+          Submit a GSP post
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div>

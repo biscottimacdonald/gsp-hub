@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityFeed } from "@/components/CommunityFeed";
-import {
-  CommunityFeedSetupCard,
-  CommunityLiveFeed,
-} from "@/components/CommunityLiveFeed";
+import { CommunityLiveFeed } from "@/components/CommunityLiveFeed";
 import { CommunitySubmitForm } from "@/components/CommunitySubmitForm";
 import { Container } from "@/components/Container";
 import { getCommunityPosts } from "@/lib/community-posts";
@@ -37,8 +34,7 @@ export default async function CommunityPage() {
         </h1>
         <p className="mt-3 max-w-3xl text-muted">
           A curated wall of field points, puppy clips, trail notes, and club or
-          rescue spotlights. Cards stay light until you choose to load a post
-          embed. Sample slots stay empty until a real public URL is added.
+          rescue spotlights. Choose which posts you want to load here.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
@@ -66,11 +62,7 @@ export default async function CommunityPage() {
               curatorFeedId={curatorFeedId || undefined}
             />
           </div>
-        ) : (
-          <div className="mt-10">
-            <CommunityFeedSetupCard />
-          </div>
-        )}
+        ) : null}
 
         <section
           id="share-your-gsp"
@@ -84,8 +76,7 @@ export default async function CommunityPage() {
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
             Share a public Instagram, TikTok, X, or Facebook post. We review
-            submissions before they appear here. Email is required so we can
-            follow up, matching the contact form.
+            submissions before they appear here. Include your email so we can follow up with you.
           </p>
           <div className="mt-6 max-w-xl">
             <CommunitySubmitForm />

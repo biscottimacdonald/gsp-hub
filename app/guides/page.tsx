@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { getGuides } from "@/lib/content";
+import { MERCH_ENABLED } from "@/lib/merch";
 
 export const metadata: Metadata = {
   title: "Guides",
@@ -49,13 +50,15 @@ export default async function GuidesPage() {
             </Link>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted">
-          Looking for printable planners? See the{" "}
-          <Link href="/merch#digital-products" className="text-forest underline">
-            digital products
-          </Link>
-          .
-        </p>
+        {MERCH_ENABLED ? (
+          <p className="mt-8 text-sm text-muted">
+            Looking for printable planners? See the{" "}
+            <Link href="/merch#digital-products" className="text-forest underline">
+              digital products
+            </Link>
+            .
+          </p>
+        ) : null}
       </Container>
     </main>
   );

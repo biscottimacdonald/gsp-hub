@@ -1,7 +1,7 @@
 ---
 title: "Essential Gear Checklist for GSP Owners (Everyday, Trail & Upland Kit)"
 slug: "essential-gear-checklist"
-description: "A practical gear checklist for German Shorthaired Pointer owners covering everyday life, trail days, and upland season, with labeled affiliate callout placeholders."
+description: "A practical gear checklist for German Shorthaired Pointer owners covering everyday life, trail days, and upland season."
 date: "2026-12-08"
 updated: "2026-12-19"
 category: "Gear"
@@ -36,9 +36,9 @@ This checklist is split into everyday, trail, and upland kits. Skip any section 
 - Nail clippers, ear cleaner recommended by your veterinarian, and a slicker or rubber curry.
 - Puzzle feeder or snuffle setup.
 
-### Affiliate gear callout placeholder
+### Choosing everyday training gear
 
-**Everyday training kit.** When a verified product is selected, this callout can hold a labeled affiliate link, a price range, and a "best for" note. Until then, choose locally and judge fit in person when you can.
+**Everyday training kit.** Shop locally if you can, and judge the fit in person.
 
 ## Trail kit
 
@@ -53,9 +53,9 @@ Trail days add distance, weather, and footing.
 - Paw balm or booties only if your ground actually requires them.
 - A backup leash in the car.
 
-### Affiliate gear callout placeholder
+### Choosing water and first-aid gear
 
-**Trail water and first-aid kit.** Future affiliate links should point to durable, simple gear. Avoid implying that a gadget replaces heat awareness or a turnaround time.
+**Trail water and first-aid kit.** Choose durable, simple gear. No gadget replaces watching for heat stress or knowing when to turn back.
 
 ## Upland kit
 
@@ -70,9 +70,9 @@ Upland season adds cover, birds, and longer walks.
 - Orange or visible marking as required by local rules.
 - Towel, water, and a recovery plan after the hunt.
 
-### Affiliate gear callout placeholder
+### Choosing an upland vest and GPS collar
 
-**Upland vest and GPS collar.** Directory gear listings can carry `affiliateUrl`, `priceRange`, and `bestFor`. Any live affiliate link must keep the sitewide disclosure visible.
+**Upland vest and GPS collar.** Try on a vest with it packed, and check that a GPS collar has coverage where you hunt before relying on it.
 
 ## What to skip at first
 
@@ -83,7 +83,7 @@ Upland season adds cover, birds, and longer walks.
 
 ## How The GSP Hub handles gear recommendations
 
-Gear pages may include affiliate links later. If they do, the link will be labeled, and the recommendation still has to make sense for a GSP household. Read the directory gear category for starter listings, and treat placeholder products as unverified until a real product page is added.
+Some gear pages may include affiliate links. Any such link will be labeled, and the recommendation still has to make sense for a GSP household. The directory's gear category offers general guidance to help you compare options.
 
 ## FAQ
 

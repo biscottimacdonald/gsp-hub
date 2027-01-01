@@ -84,7 +84,7 @@ export function CommunitySubmitForm() {
               ...result,
               message:
                 result.mode === "preview"
-                  ? "Preview mode: your GSP post was accepted locally. Connect the contact email settings to deliver submissions for real."
+                  ? "We could not send your GSP post right now. Please try again later or email hello@thegsphub.com."
                   : "Thanks. Your GSP post is in, and we will review it for From the Field.",
             }
           : result,

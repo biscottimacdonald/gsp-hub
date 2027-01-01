@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { cacheLife } from "next/cache";
 import {
+  isLiveCommunityPost,
   parseCommunityPosts,
   type CommunityPost,
 } from "@/lib/community";
@@ -19,7 +20,9 @@ export async function getCommunityPosts(): Promise<CommunityPost[]> {
   cacheLife("max");
 
   const raw = await fs.readFile(POSTS_PATH, "utf8");
-  return parseCommunityPosts(JSON.parse(raw) as unknown);
+  return parseCommunityPosts(JSON.parse(raw) as unknown).filter(
+    isLiveCommunityPost,
+  );
 }
 
 export async function getFeaturedCommunityPosts(

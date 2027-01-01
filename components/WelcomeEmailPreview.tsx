@@ -3,14 +3,13 @@ import { getSiteUrl } from "@/lib/site";
 
 export function WelcomeEmailPreview() {
   const email = renderWelcomeEmail({
-    email: "owner@example.com",
     siteUrl: getSiteUrl(),
   });
 
   return (
     <section className="rounded-xl border border-stone-border bg-white p-5">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
-        Sample welcome email
+        Your welcome email
       </p>
       <h2 className="mt-2 font-display text-2xl text-forest">{email.subject}</h2>
       <p className="mt-2 text-sm text-muted">
@@ -18,7 +17,7 @@ export function WelcomeEmailPreview() {
       </p>
       <div className="mt-4 overflow-hidden rounded-lg border border-stone-border">
         <iframe
-          title="Sample welcome email preview"
+          title="Welcome email preview"
           srcDoc={email.html}
           className="h-[640px] w-full bg-parchment"
         />

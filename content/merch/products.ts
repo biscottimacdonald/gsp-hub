@@ -114,7 +114,7 @@ export const merchProducts: MerchProduct[] = [
     slug: "upland-season-waxed-canvas-hat",
     name: "Upland Season Waxed Canvas Hat",
     description:
-      "A field-leaning hat concept with a waxed-canvas look and a small season mark. Built as a future POD or cut-and-sew drop.",
+      "A field-ready hat with a waxed-canvas look and a small season mark.",
     priceLabel: "$36",
     podProvider: "unassigned",
     podSku: "GSP-HAT-UPLAND-WAXED",

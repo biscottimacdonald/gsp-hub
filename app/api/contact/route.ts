@@ -8,14 +8,14 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch {
     return NextResponse.json(
-      { ok: false, mode: "preview", message: "Invalid request body." },
+      { ok: false, mode: "preview", message: "We could not read your submission. Please check the form and try again." },
       { status: 400 },
     );
   }
 
   if (!body || typeof body !== "object") {
     return NextResponse.json(
-      { ok: false, mode: "preview", message: "Invalid request body." },
+      { ok: false, mode: "preview", message: "We could not read your submission. Please check the form and try again." },
       { status: 400 },
     );
   }
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
   if (!isInquiryType(inquiryTypeRaw)) {
     return NextResponse.json(
-      { ok: false, mode: "preview", message: "Unknown inquiry type." },
+      { ok: false, mode: "preview", message: "Please choose an inquiry type from the list." },
       { status: 400 },
     );
   }

@@ -9,7 +9,7 @@ export type ContactInput = {
 };
 
 const INQUIRY_LABELS: Record<InquiryType, string> = {
-  sponsor: "Sponsor Slot",
+  sponsor: "Sponsorship",
   directory: "Directory Submission",
   merch: "Merch/Collab",
   general: "General",
@@ -64,10 +64,10 @@ export async function submitContactInquiry(
 
   if (!contactConfigured()) {
     return {
-      ok: true,
+      ok: false,
       mode: "preview",
       message:
-        "Preview mode: your inquiry was accepted locally. Connect RESEND_API_KEY, RESEND_FROM_EMAIL, and CONTACT_TO_EMAIL to deliver messages for real.",
+        "We could not send your message right now. Please try again later or email hello@thegsphub.com.",
     };
   }
 

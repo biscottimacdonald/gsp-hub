@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { merchProducts } from "@/content/merch/products";
 import { getDirectoryEntries, getGuides } from "@/lib/content";
+import { MERCH_ENABLED } from "@/lib/merch";
 import { DIRECTORY_CATEGORIES, getSiteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -15,10 +16,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/directory",
     "/guides",
     "/community",
-    "/merch",
+    ...(MERCH_ENABLED ? ["/merch"] : []),
     "/newsletter",
     "/about",
     "/contact",
+    "/privacy",
+    "/terms",
   ].map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: "weekly" as const,
@@ -43,11 +46,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const merchRoutes = merchProducts.map((product) => ({
-    url: `${siteUrl}/merch/${product.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
+  const merchRoutes = MERCH_ENABLED
+    ? merchProducts.map((product) => ({
+        url: `${siteUrl}/merch/${product.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      }))
+    : [];
 
   return [
     ...staticRoutes,
