@@ -4,7 +4,7 @@ import { FormEvent, useState, useSyncExternalStore } from "react";
 import type { InquiryType } from "@/lib/types";
 
 const OPTIONS: { value: InquiryType; label: string }[] = [
-  { value: "sponsor", label: "Sponsor Slot" },
+  { value: "sponsor", label: "Sponsorship" },
   { value: "directory", label: "Directory Submission" },
   { value: "merch", label: "Merch/Collab" },
   { value: "general", label: "General" },

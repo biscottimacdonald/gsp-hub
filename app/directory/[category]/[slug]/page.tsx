@@ -73,8 +73,7 @@ export default async function DirectoryListingPage({
 
         {entry.isPlaceholder ? (
           <p className="mt-4 rounded-lg border border-stone-border bg-stone px-4 py-3 text-sm text-muted">
-            This is a starter listing. Contact details are withheld until the
-            entry is verified. Do not treat this page as a confirmed referral.
+            This page offers general guidance, not a recommendation for a specific product or retailer. Prices are approximate and vary by brand and store.
           </p>
         ) : null}
 

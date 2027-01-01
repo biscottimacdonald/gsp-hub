@@ -1,4 +1,5 @@
 import { renderEmailFooter } from "@/lib/emails/footer";
+import { MERCH_ENABLED } from "@/lib/merch";
 import { PUBLIC_SITE_URL } from "@/lib/site";
 import { getUnsubscribePageUrl } from "@/lib/unsubscribe";
 
@@ -23,7 +24,7 @@ const MUTED = "#4F5A53";
 export function renderWelcomeEmail(
   input: WelcomeEmailInput = {},
 ): RenderedEmail {
-  const siteUrl = (input.siteUrl ?? "https://gsphub.example").replace(/\/$/, "");
+  const siteUrl = (input.siteUrl ?? PUBLIC_SITE_URL).replace(/\/$/, "");
   const greetingName = input.email ? input.email.split("@")[0] : "there";
   const unsubscribeUrl =
     (input.email ? getUnsubscribePageUrl(input.email, siteUrl) : null) ??
@@ -48,7 +49,9 @@ export function renderWelcomeEmail(
     "",
     `Start with the guides: ${siteUrl}/guides`,
     `Browse the directory: ${siteUrl}/directory`,
-    `See merch and digital products: ${siteUrl}/merch`,
+    ...(MERCH_ENABLED
+      ? [`See merch and digital products: ${siteUrl}/merch`]
+      : []),
     "",
     "If you ever want a listing corrected, a resource added, or a sponsorship conversation, reply or use the contact form.",
     "",
@@ -93,8 +96,12 @@ export function renderWelcomeEmail(
                   <a href="${siteUrl}/guides" style="display:inline-block;background:${RUST};color:#ffffff;text-decoration:none;padding:12px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;">Read the starter guides</a>
                 </p>
                 <p style="margin:0 0 8px;"><a href="${siteUrl}/directory" style="color:${FOREST};">Browse the directory</a></p>
-                <p style="margin:0 0 24px;"><a href="${siteUrl}/merch" style="color:${FOREST};">See merch and digital products</a></p>
-                <p style="margin:0;color:${MUTED};font-size:14px;">If a listing needs a correction, or you want to talk about a sponsor slot, use the contact form on the site. We would rather be accurate than fast.</p>
+                ${
+                  MERCH_ENABLED
+                    ? `<p style="margin:0 0 24px;"><a href="${siteUrl}/merch" style="color:${FOREST};">See merch and digital products</a></p>`
+                    : ""
+                }
+                <p style="margin:0;color:${MUTED};font-size:14px;">If a listing needs a correction, or you want to talk about sponsorship, use the contact form on the site. We would rather be accurate than fast.</p>
               </td>
             </tr>
             <tr>

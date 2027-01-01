@@ -114,10 +114,10 @@ export async function subscribeToNewsletter(
 
   if (!resendConfigured()) {
     return {
-      ok: true,
+      ok: false,
       mode: "preview",
       message:
-        "Preview mode: your signup was accepted locally. Connect RESEND_API_KEY, RESEND_AUDIENCE_ID, and RESEND_FROM_EMAIL to store subscribers and send the welcome email.",
+        "We could not save your signup right now. Please try again later.",
     };
   }
 

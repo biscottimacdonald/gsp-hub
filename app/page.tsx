@@ -9,6 +9,7 @@ import { digitalProducts, getFeaturedMerch } from "@/content/merch/products";
 import { PLATFORM_LABELS } from "@/lib/community";
 import { getFeaturedCommunityPosts } from "@/lib/community-posts";
 import { getDirectoryCounts, getLatestGuides } from "@/lib/content";
+import { MERCH_ENABLED } from "@/lib/merch";
 import { DIRECTORY_CATEGORIES } from "@/lib/site";
 
 export default async function HomePage() {
@@ -76,7 +77,7 @@ export default async function HomePage() {
           <div>
             <h2 className="font-display text-3xl text-forest">Directory</h2>
             <p className="mt-2 text-muted">
-              Five working categories, counted from the Markdown listings.
+              Find the people, places, and resources you need for life with a GSP.
             </p>
           </div>
           <Link href="/directory" className="text-sm font-semibold text-forest">
@@ -150,9 +151,7 @@ export default async function HomePage() {
                 Community posts from GSP people
               </h2>
               <p className="mt-2 max-w-2xl text-muted">
-                Field points, puppy clips, trail notes, and club or rescue
-                spotlights. Sample slots stay empty until a real public post URL
-                is ready.
+                Field points, puppy clips, trail notes, and club or rescue spotlights.
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:items-end">
@@ -167,71 +166,88 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {communityPosts.map((post) => (
+          {communityPosts.length > 0 ? (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {communityPosts.map((post) => (
+                <Link
+                  key={post.id}
+                  href="/community"
+                  className="rounded-xl border border-stone-border bg-white p-5 hover:border-forest"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wide text-rust">
+                    {PLATFORM_LABELS[post.platform]}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl text-forest">
+                    {post.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{post.caption}</p>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 rounded-xl border border-stone-border bg-white p-5">
+              <h3 className="font-display text-xl text-forest">Be the first to share your GSP</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Our first community posts are coming soon. Send us a public photo
+                or video of your dog, and we will review it for From the Field.
+              </p>
               <Link
-                key={post.id}
-                href="/community"
-                className="rounded-xl border border-stone-border bg-white p-5 hover:border-forest"
+                href="/community#share-your-gsp"
+                className="mt-3 inline-block text-sm font-semibold text-rust"
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-rust">
-                  {PLATFORM_LABELS[post.platform]}
-                </p>
-                <h3 className="mt-2 font-display text-xl text-forest">
-                  {post.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{post.caption}</p>
+                Share your GSP
               </Link>
-            ))}
-          </div>
+            </div>
+          )}
         </Container>
       </section>
 
-      <Container className="py-12">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-display text-3xl text-forest">
-              Featured merch & digital products
-            </h2>
-            <p className="mt-2 text-muted">
-              Original GSP designs and printable planners. Checkout opens when
-              Stripe Payment Links are connected.
-            </p>
-          </div>
-          <Link href="/merch" className="text-sm font-semibold text-forest">
-            Shop
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {featuredMerch.map((product) => (
-            <Link
-              key={product.slug}
-              href={`/merch/${product.slug}`}
-              className="rounded-xl border border-stone-border bg-white p-4"
-            >
-              <ProductArtwork artwork={product.artwork} title={product.name} />
-              <h3 className="mt-3 font-display text-xl text-forest">
-                {product.name}
-              </h3>
-              <p className="mt-1 text-sm text-muted">{product.priceLabel}</p>
+      {MERCH_ENABLED ? (
+        <Container className="py-12">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-3xl text-forest">
+                Featured merch & digital products
+              </h2>
+              <p className="mt-2 text-muted">
+                Original GSP designs and printable planners. Coming soon — join the newsletter to hear first.
+              </p>
+            </div>
+            <Link href="/merch" className="text-sm font-semibold text-forest">
+              Shop
             </Link>
-          ))}
-        </div>
-        <div className="mt-6 rounded-xl border border-stone-border bg-stone p-5">
-          <h3 className="font-display text-2xl text-forest">Digital products</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted">
-            {digitalProducts.map((product) => (
-              <li key={product.slug}>
-                <Link href="/merch#digital-products" className="text-forest underline">
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {featuredMerch.map((product) => (
+              <Link
+                key={product.slug}
+                href={`/merch/${product.slug}`}
+                className="rounded-xl border border-stone-border bg-white p-4"
+              >
+                <ProductArtwork artwork={product.artwork} title={product.name} />
+                <h3 className="mt-3 font-display text-xl text-forest">
                   {product.name}
-                </Link>
-                {" — "}
-                {product.description}
-              </li>
+                </h3>
+                <p className="mt-1 text-sm text-muted">{product.priceLabel}</p>
+              </Link>
             ))}
-          </ul>
-        </div>
-      </Container>
+          </div>
+          <div className="mt-6 rounded-xl border border-stone-border bg-stone p-5">
+            <h3 className="font-display text-2xl text-forest">Digital products</h3>
+            <ul className="mt-3 space-y-2 text-sm text-muted">
+              {digitalProducts.map((product) => (
+                <li key={product.slug}>
+                  <Link href="/merch#digital-products" className="text-forest underline">
+                    {product.name}
+                  </Link>
+                  {" — "}
+                  {product.description}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      ) : null}
 
       <section className="border-t border-stone-border bg-forest text-parchment">
         <Container className="py-12">

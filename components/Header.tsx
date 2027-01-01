@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { NAV_LINKS, SITE_NAME } from "@/lib/site";
+import { getNavLinks } from "@/lib/merch";
+import { SITE_NAME } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const navLinks = getNavLinks();
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-border bg-parchment/95 backdrop-blur">
@@ -30,7 +32,7 @@ export function Header() {
         </Link>
 
         <nav className="hidden shrink-0 items-center gap-4 lg:gap-6 md:flex" aria-label="Primary">
-          {NAV_LINKS.map((link) => {
+          {navLinks.map((link) => {
             const active =
               pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -65,7 +67,7 @@ export function Header() {
           aria-label="Mobile"
         >
           <ul className="flex flex-col gap-3">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}

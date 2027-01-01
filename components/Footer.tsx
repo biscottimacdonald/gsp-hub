@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { NAV_LINKS, SITE_NAME } from "@/lib/site";
+import { getNavLinks } from "@/lib/merch";
+import { SITE_NAME } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -31,7 +32,7 @@ export function Footer() {
             Explore
           </p>
           <ul className="mt-3 space-y-2 text-sm">
-            {NAV_LINKS.map((link) => (
+            {getNavLinks().map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:underline">
                   {link.label}
@@ -60,6 +61,14 @@ export function Footer() {
             those links and never sell a ranking.{" "}
             <Link href="/about" className="underline">
               Editorial standards
+            </Link>
+            .{" "}
+            <Link href="/privacy" className="underline">
+              Privacy
+            </Link>
+            {" · "}
+            <Link href="/terms" className="underline">
+              Terms
             </Link>
             .
           </p>

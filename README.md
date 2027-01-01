@@ -69,7 +69,7 @@ See `content/README.md` for folder names and field notes.
 5. The welcome email HTML and plain text live in `lib/emails/welcome.ts`. Preview it on `/newsletter`. The shared CAN-SPAM footer lives in `lib/emails/footer.ts` and reads the postal address from `lib/site.ts`.
 6. Welcome emails include a signed `/unsubscribe` link plus `List-Unsubscribe` / `List-Unsubscribe-Post` headers that point at `POST /api/unsubscribe`. A valid token marks the Resend contact as `unsubscribed: true`.
 
-If those variables are missing, the forms still succeed in an honest preview mode. They do not pretend a live email was sent.
+If those variables are missing, the forms return an error and ask the visitor to try again later. They do not pretend a live email was sent.
 
 ### Newsletter broadcasts
 
@@ -82,6 +82,21 @@ This repo does not include a separate newsletter HTML template. If you send broa
 Use the same publisher line as the welcome email: The GSP Hub is published by Harbor Intelligence Group, LLC, 7901 4th St. N #27645, St. Petersburg, FL 33702. Also link to https://thegsphub.com.
 
 To switch the newsletter to Beehiiv later, keep `subscribeToNewsletter()` as the public function and replace the Resend implementation in `lib/newsletter.ts`. Optional `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` are already documented in `.env.example`.
+
+## Merch on/off switch
+
+Merch is hidden by default. `MERCH_ENABLED` in `lib/merch.ts` is true only when `NEXT_PUBLIC_MERCH_ENABLED` is exactly `"true"`.
+
+When the switch is off:
+
+- Header and footer omit the Merch link.
+- The homepage merch and digital-products section is hidden.
+- Guide pages omit links to `/merch`.
+- Welcome emails omit the merch link.
+- `/sitemap.xml` excludes `/merch` and `/merch/*`.
+- `/merch` and `/merch/[slug]` redirect temporarily (307) to `/`.
+
+To show merch again, set `NEXT_PUBLIC_MERCH_ENABLED=true` and rebuild. No other code change is required.
 
 ## Wire up Stripe and print-on-demand
 
@@ -103,7 +118,7 @@ To go live:
 3. Paste the HTTPS Payment Link into `stripePaymentLinkUrl`.
 4. Optionally set `STRIPE_SECRET_KEY` and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` for future Checkout work.
 
-If a Payment Link is missing, the product page shows **Coming Soon — Join Drop Waitlist**, which posts to `/api/newsletter` with a merch waitlist tag.
+If a Payment Link is missing, the product page shows **Coming soon** and a newsletter signup, which posts to `/api/newsletter` with a merch waitlist tag.
 
 ## Project map
 
@@ -116,8 +131,9 @@ If a Payment Link is missing, the product page shows **Coming Soon — Join Drop
 - `/unsubscribe`
 - `/about`
 - `/contact` and `/contact#sponsor`
+- `/privacy`, `/terms`
 - `/sitemap.xml`, `/robots.txt`
 
 ## Editorial notes
 
-National organizations such as GSPCA, NAVHDA, AKC Hunting Tests, and OFA use general public descriptions. Sample local listings are marked **Starter Listing — Verification Pending**. Affiliate and sponsor relationships are disclosed on the site and on `/about`.
+National organizations such as GSPCA, NAVHDA, AKC Hunting Tests, and OFA use general public descriptions. Remaining gear entries are marked **General gear guide**. Affiliate and sponsor relationships are disclosed on the site and on `/about`. Privacy and terms notices live at `/privacy` and `/terms`.
