@@ -4,6 +4,22 @@ export const SITE_TAGLINE =
 export const SITE_DESCRIPTION =
   "A practical hub for German Shorthaired Pointer owners and enthusiasts: training guides, health basics, a directory of breeders, rescues, trainers, and events, plus field-ready merch.";
 
+/** Legal publisher for CAN-SPAM footers. Change this if the mailing address changes. */
+export const PUBLISHER_LEGAL_NAME = "Harbor Intelligence Group, LLC";
+export const POSTAL_ADDRESS =
+  "7901 4th St. N #27645, St. Petersburg, FL 33702";
+export const PUBLIC_SITE_URL = "https://thegsphub.com";
+export const DEFAULT_REPLY_TO_EMAIL = "hello@thegsphub.com";
+
+export function getPublisherFooterLine(): string {
+  return `The GSP Hub is published by ${PUBLISHER_LEGAL_NAME}, ${POSTAL_ADDRESS}.`;
+}
+
+export function getReplyToEmail(): string {
+  const fromEnv = process.env.RESEND_REPLY_TO?.trim();
+  return fromEnv || DEFAULT_REPLY_TO_EMAIL;
+}
+
 export function getSiteUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
   if (fromEnv) return fromEnv;

@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import { renderWelcomeEmail } from "@/lib/emails/welcome";
-import { getSiteUrl } from "@/lib/site";
+import { getReplyToEmail, getSiteUrl } from "@/lib/site";
+import { getUnsubscribeApiUrl } from "@/lib/unsubscribe";
 import type { NewsletterResult } from "@/lib/types";
 
 export type NewsletterSignupInput = {
@@ -20,6 +21,76 @@ function resendConfigured(): boolean {
       process.env.RESEND_AUDIENCE_ID &&
       process.env.RESEND_FROM_EMAIL,
   );
+}
+
+function isAlreadyExistsError(error: {
+  message: string;
+  statusCode?: number | null;
+  name?: string;
+}): boolean {
+  const message = error.message.toLowerCase();
+  return (
+    message.includes("already") ||
+    message.includes("exists") ||
+    error.statusCode === 409
+  );
+}
+
+function isAlreadyInSegmentError(error: {
+  message: string;
+  statusCode?: number | null;
+}): boolean {
+  const message = error.message.toLowerCase();
+  return (
+    message.includes("already") ||
+    message.includes("exists") ||
+    error.statusCode === 409
+  );
+}
+
+async function addExistingContactToSegment(
+  resend: Resend,
+  email: string,
+  segmentId: string,
+): Promise<NewsletterResult | null> {
+  const added = await resend.contacts.segments.add({
+    email,
+    segmentId,
+  });
+
+  if (added.error && !isAlreadyInSegmentError(added.error)) {
+    return {
+      ok: false,
+      mode: "live",
+      message: "We could not save that signup. Please try again shortly.",
+    };
+  }
+
+  const existing = await resend.contacts.get({ email });
+  if (existing.error) {
+    return {
+      ok: false,
+      mode: "live",
+      message: "We could not save that signup. Please try again shortly.",
+    };
+  }
+
+  // Only flip unsubscribed contacts back on when they submit the form again.
+  if (existing.data?.unsubscribed) {
+    const resubscribed = await resend.contacts.update({
+      email,
+      unsubscribed: false,
+    });
+    if (resubscribed.error) {
+      return {
+        ok: false,
+        mode: "live",
+        message: "We could not save that signup. Please try again shortly.",
+      };
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -51,38 +122,51 @@ export async function subscribeToNewsletter(
   }
 
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const audienceId = process.env.RESEND_AUDIENCE_ID as string;
+  const segmentId = process.env.RESEND_AUDIENCE_ID as string;
   const from = process.env.RESEND_FROM_EMAIL as string;
+  const siteUrl = getSiteUrl();
 
-  // Resend still accepts audienceId for existing audiences; newer accounts
-  // may treat this ID as a segment. Keep RESEND_AUDIENCE_ID as the env name
-  // so a later Beehiiv swap stays isolated to this file.
+  // RESEND_AUDIENCE_ID now holds a Resend segment ID. Contacts are global;
+  // membership is assigned with `segments` instead of the deprecated audienceId.
   const contact = await resend.contacts.create({
     email,
-    audienceId,
     unsubscribed: false,
+    segments: [{ id: segmentId }],
   });
 
   if (contact.error) {
-    const alreadyExists = contact.error.message
-      .toLowerCase()
-      .includes("already");
-    if (!alreadyExists) {
+    if (!isAlreadyExistsError(contact.error)) {
       return {
         ok: false,
         mode: "live",
         message: "We could not save that signup. Please try again shortly.",
       };
     }
+
+    const existingResult = await addExistingContactToSegment(
+      resend,
+      email,
+      segmentId,
+    );
+    if (existingResult) return existingResult;
   }
 
-  const welcome = renderWelcomeEmail({ email, siteUrl: getSiteUrl() });
+  const welcome = renderWelcomeEmail({ email, siteUrl });
+  const unsubscribeApiUrl = getUnsubscribeApiUrl(email, siteUrl);
+  const headers: Record<string, string> = {};
+  if (unsubscribeApiUrl) {
+    headers["List-Unsubscribe"] = `<${unsubscribeApiUrl}>`;
+    headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click";
+  }
+
   const sendResult = await resend.emails.send({
     from,
     to: email,
+    replyTo: getReplyToEmail(),
     subject: welcome.subject,
     html: welcome.html,
     text: welcome.text,
+    headers,
     tags: (input.tags ?? ["newsletter"]).map((tag) => ({
       name: "list",
       value: tag.slice(0, 50),

@@ -56,17 +56,30 @@ See `content/README.md` for folder names and field notes.
 
 ## Wire up Resend
 
-1. Create a Resend account, verify a sending domain, and create an audience.
+1. Create a Resend account, verify a sending domain, and create a segment for newsletter contacts.
 2. Set:
    - `RESEND_API_KEY`
-   - `RESEND_AUDIENCE_ID`
+   - `RESEND_AUDIENCE_ID` — this env name is unchanged, but the value is a Resend **segment** ID
    - `RESEND_FROM_EMAIL`
    - `CONTACT_TO_EMAIL` for the contact form inbox
-3. Newsletter signups go through `POST /api/newsletter` and `lib/newsletter.ts`.
+   - `RESEND_REPLY_TO` (optional) — reply-to address for the welcome email. Defaults to `hello@thegsphub.com` when unset. The contact form still uses the submitter's address as reply-to.
+   - `NEWSLETTER_UNSUBSCRIBE_SECRET` (optional) — HMAC secret for unsubscribe links. If unset, the app derives a secret from `RESEND_API_KEY`.
+3. Newsletter signups go through `POST /api/newsletter` and `lib/newsletter.ts`. New contacts are created with `segments: [{ id: RESEND_AUDIENCE_ID }]`. If the contact already exists, the app adds them to that segment and resubscribes them only when they submit the signup form again.
 4. Contact inquiries go through `POST /api/contact` and `lib/contact.ts`.
-5. The welcome email HTML and plain text live in `lib/emails/welcome.ts`. Preview it on `/newsletter`.
+5. The welcome email HTML and plain text live in `lib/emails/welcome.ts`. Preview it on `/newsletter`. The shared CAN-SPAM footer lives in `lib/emails/footer.ts` and reads the postal address from `lib/site.ts`.
+6. Welcome emails include a signed `/unsubscribe` link plus `List-Unsubscribe` / `List-Unsubscribe-Post` headers that point at `POST /api/unsubscribe`. A valid token marks the Resend contact as `unsubscribed: true`.
 
 If those variables are missing, the forms still succeed in an honest preview mode. They do not pretend a live email was sent.
+
+### Newsletter broadcasts
+
+This repo does not include a separate newsletter HTML template. If you send broadcasts from the Resend dashboard or Broadcasts API, the template footer must include Resend's unsubscribe placeholder:
+
+```html
+<a href="{{{RESEND_UNSUBSCRIBE_URL}}}">Unsubscribe</a>
+```
+
+Use the same publisher line as the welcome email: The GSP Hub is published by Harbor Intelligence Group, LLC, 7901 4th St. N #27645, St. Petersburg, FL 33702. Also link to https://thegsphub.com.
 
 To switch the newsletter to Beehiiv later, keep `subscribeToNewsletter()` as the public function and replace the Resend implementation in `lib/newsletter.ts`. Optional `BEEHIIV_API_KEY` and `BEEHIIV_PUBLICATION_ID` are already documented in `.env.example`.
 
@@ -100,6 +113,7 @@ If a Payment Link is missing, the product page shows **Coming Soon — Join Drop
 - `/community` — From the Field curated social posts
 - `/merch`, `/merch/[slug]`, `/merch#digital-products`
 - `/newsletter`
+- `/unsubscribe`
 - `/about`
 - `/contact` and `/contact#sponsor`
 - `/sitemap.xml`, `/robots.txt`

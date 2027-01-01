@@ -25,8 +25,7 @@ export default function ContactPage() {
         </h1>
         <p className="mt-3 max-w-3xl text-muted">
           Use this form for sponsor slots, directory submissions, merch
-          collaborations, or general notes. If Resend is not configured yet, the
-          form still returns an honest preview confirmation.
+          collaborations, or general notes. We will reply by email.
         </p>
 
         <section

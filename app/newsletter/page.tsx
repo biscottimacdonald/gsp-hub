@@ -27,8 +27,7 @@ export default function NewsletterPage() {
         </h1>
         <p className="mt-3 max-w-3xl text-muted">
           Occasional email on training, health, directory updates, and merch
-          drops. The form is Resend-ready and can be swapped to Beehiiv later by
-          changing one library file.
+          drops.
         </p>
         <div className="mt-8 max-w-xl rounded-xl border border-stone-border bg-white p-5">
           <NewsletterForm source="newsletter-page" />

@@ -1,10 +1,36 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { HERO_SLIDES } from "@/lib/heroSlides";
 
 const AUTO_ADVANCE_MS = 6000;
+
+function subscribeReducedMotion(onStoreChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return true;
+}
+
+function subscribeSlidesReady() {
+  return () => {};
+}
+
+function getSlidesReadySnapshot() {
+  return true;
+}
+
+function getSlidesReadyServerSnapshot() {
+  return false;
+}
 
 type HeroCarouselProps = {
   children: React.ReactNode;
@@ -14,21 +40,19 @@ export function HeroCarousel({ children }: HeroCarouselProps) {
   const labelId = useId();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(true);
-  const [slidesReady, setSlidesReady] = useState(false);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
+  const slidesReady = useSyncExternalStore(
+    subscribeSlidesReady,
+    getSlidesReadySnapshot,
+    getSlidesReadyServerSnapshot,
+  );
 
   const slideCount = HERO_SLIDES.length;
   const activeSlide = HERO_SLIDES[index] ?? HERO_SLIDES[0];
-
-  useEffect(() => {
-    setSlidesReady(true);
-
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setReducedMotion(media.matches);
-    syncMotion();
-    media.addEventListener("change", syncMotion);
-    return () => media.removeEventListener("change", syncMotion);
-  }, []);
 
   useEffect(() => {
     if (reducedMotion || paused || slideCount < 2) {
