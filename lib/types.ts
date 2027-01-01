@@ -37,6 +37,58 @@ export type Guide = {
   bodyMarkdown: string;
 };
 
+export type ReviewCategorySlug =
+  | "harnesses"
+  | "collars"
+  | "e-collars-training-collars"
+  | "gps-trackers"
+  | "food-nutrition"
+  | "beds-crates"
+  | "toys-enrichment"
+  | "travel-car"
+  | "field-hunting-gear"
+  | "health-grooming";
+
+export type ReviewType = "hands-on" | "researched" | "reader";
+
+export type ReviewAudience = "owners" | "field" | "both";
+
+export type ReviewProduct = {
+  name: string;
+  brand: string;
+  officialUrl: string;
+  affiliateUrl: string | null;
+  gspFitNotes: string;
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+};
+
+export type ReviewSource = {
+  title: string;
+  url: string;
+};
+
+export type Review = {
+  slug: string;
+  title: string;
+  description: string;
+  category: ReviewCategorySlug;
+  reviewType: ReviewType;
+  audience: ReviewAudience;
+  products: ReviewProduct[];
+  editorRating?: number;
+  affiliateLinks: boolean;
+  freeSample: boolean;
+  sponsored: boolean;
+  sponsorName?: string;
+  updated: string;
+  sources: ReviewSource[];
+  featured: boolean;
+  bodyHtml: string;
+  bodyMarkdown: string;
+};
+
 export type InquiryType =
   | "sponsor"
   | "directory"

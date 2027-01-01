@@ -46,6 +46,16 @@ export default function PrivacyPage() {
             newsletter signups or form submissions.
           </p>
           <p>
+            If you submit a reader review, we receive the product, brand,
+            category, how long you used it, your dog&apos;s age and weight, the
+            review text, your email address, and your name if you choose to
+            include one. That submission is sent by email through Resend so the
+            editors can review it. Reader reviews are not published without
+            approval. If a review is published and you provided a name, that
+            name may be shown with the review. Email addresses are not
+            published.
+          </p>
+          <p>
             The site uses Vercel Analytics to understand aggregate traffic. The
             Analytics client used on this site does not set cookies. The site is
             hosted on Vercel.
