@@ -4,6 +4,7 @@ slug: "first-year-gsp-training-roadmap"
 description: "An 8-week German Shorthaired Pointer training roadmap covering manners, recall, crate routines, and the first steps toward a steady field partner."
 date: "2026-12-12"
 updated: "2026-12-19"
+audience: "both"
 category: "Training"
 featured: true
 quickAnswer: "A first-year GSP needs daily structure more than heroic mileage. Over eight focused weeks, build crate manners, name recognition, a reliable recall on a check cord, calm handling, and short scent games. Keep sessions brief, reward generously, and add distance only after the dog can succeed close to you."

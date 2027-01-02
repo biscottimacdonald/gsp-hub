@@ -15,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/directory",
     "/guides",
+    "/owners",
+    "/field",
     "/community",
     ...(MERCH_ENABLED ? ["/merch"] : []),
     "/newsletter",

@@ -1,6 +1,7 @@
 ---
 title: "Upland Vest and Bird Bag"
 slug: "upland-vest-starter"
+audience: "field"
 category: "gear-supplies"
 summary: "What to look for in a briar-ready upland vest with a bird bag."
 priceRange: "$80–$220"

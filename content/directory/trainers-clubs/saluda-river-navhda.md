@@ -1,6 +1,7 @@
 ---
 title: "Saluda River Chapter of NAVHDA"
 slug: "saluda-river-navhda"
+audience: "field"
 category: "trainers-clubs"
 summary: "A South Carolina NAVHDA chapter based near Silverstreet that offers training days, NAVHDA tests, and annual seminars."
 region: "Southeast"

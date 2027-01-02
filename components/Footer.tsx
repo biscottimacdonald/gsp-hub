@@ -22,9 +22,8 @@ export function Footer() {
             <p className="font-display text-2xl">{SITE_NAME}</p>
           </div>
           <p className="mt-3 max-w-sm text-sm leading-6 text-stone">
-            Practical notes for German Shorthaired Pointer owners: training,
-            health, community, and the gear that actually earns a place in the
-            truck.
+            Practical notes for German Shorthaired Pointer owners: home life,
+            training, health, community, and the field.
           </p>
         </div>
         <div>
@@ -32,6 +31,16 @@ export function Footer() {
             Explore
           </p>
           <ul className="mt-3 space-y-2 text-sm">
+            <li>
+              <Link href="/owners" className="hover:underline">
+                I live with a GSP
+              </Link>
+            </li>
+            <li>
+              <Link href="/field" className="hover:underline">
+                Hunt, trial, breed, rescue
+              </Link>
+            </li>
             {getNavLinks().map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:underline">

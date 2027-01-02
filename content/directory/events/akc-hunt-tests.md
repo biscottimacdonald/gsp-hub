@@ -1,6 +1,7 @@
 ---
 title: "AKC Pointing Breed Hunting Tests"
 slug: "akc-hunt-tests"
+audience: "field"
 category: "events"
 summary: "American Kennel Club hunting tests for pointing breeds, judged pass/fail at Junior Hunter, Senior Hunter, and Master Hunter levels."
 region: "National"

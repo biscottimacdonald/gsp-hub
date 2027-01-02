@@ -1,6 +1,7 @@
 ---
 title: "Carolinas Chapter of NAVHDA"
 slug: "carolinas-navhda"
+audience: "field"
 category: "trainers-clubs"
 summary: "A NAVHDA chapter based in North and South Carolina focused on hunting, training, and testing bird dogs."
 region: "Southeast"

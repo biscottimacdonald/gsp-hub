@@ -1,6 +1,7 @@
 ---
 title: "GSPCA 2027 National Specialty Show"
 slug: "gspca-2027-national-specialty-show"
+audience: "both"
 category: "events"
 summary: "The GSPCA National Specialty Show, May 10-15, 2027, in East Peoria, Illinois, with conformation, obedience, agility, rally, sweepstakes, and futurity."
 region: "National"

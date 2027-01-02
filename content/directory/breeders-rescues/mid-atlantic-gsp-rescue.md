@@ -1,6 +1,7 @@
 ---
 title: "Mid-Atlantic German Shorthaired Pointer Rescue"
 slug: "mid-atlantic-gsp-rescue"
+audience: "both"
 category: "breeders-rescues"
 summary: "A 501(c)(3) GSP rescue covering Maryland, Virginia, West Virginia, and Delaware."
 region: "Southeast"

@@ -1,3 +1,4 @@
+import type { Audience } from "@/lib/audience";
 import type { DirectoryCategorySlug, DirectoryRegion } from "@/lib/site";
 
 export type FaqItem = {
@@ -14,6 +15,7 @@ export type DirectoryEntry = {
   location?: string;
   website?: string;
   tags: string[];
+  audience: Audience;
   isPlaceholder: boolean;
   featured: boolean;
   affiliateUrl?: string;
@@ -30,6 +32,7 @@ export type Guide = {
   date: string;
   updated?: string;
   category: string;
+  audience: Audience;
   quickAnswer: string;
   faq: FaqItem[];
   featured: boolean;

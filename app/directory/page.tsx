@@ -8,11 +8,11 @@ import { getDirectoryEntries } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Directory",
   description:
-    "Find GSP breeders, rescues, trainers, clubs, events, gear, and health resources.",
+    "Find GSP breeders, rescues, trainers, clubs, events, gear, health resources, and everyday owner references.",
   openGraph: {
     title: "The GSP Hub Directory",
     description:
-      "Find GSP breeders, rescues, trainers, clubs, events, gear, and health resources.",
+      "Find GSP breeders, rescues, trainers, clubs, events, gear, health resources, and everyday owner references.",
   },
 };
 
@@ -29,7 +29,7 @@ export default async function DirectoryPage() {
           Breeders, trainers, events, gear, and health resources
         </h1>
         <p className="mt-3 max-w-3xl text-muted">
-          Search the listings, filter by category, and narrow Breeders &
+          Search the listings, filter by audience or category, and narrow Breeders &
           Rescues by region. Gear entries give general guidance to help you choose what suits you and your dog.
         </p>
         <div className="mt-8">

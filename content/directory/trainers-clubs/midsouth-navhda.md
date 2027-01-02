@@ -1,6 +1,7 @@
 ---
 title: "Mid-South Chapter of NAVHDA"
 slug: "midsouth-navhda"
+audience: "field"
 category: "trainers-clubs"
 summary: "A NAVHDA chapter serving much of the Southeast, mostly Georgia and Tennessee, with training days in both states."
 region: "Southeast"

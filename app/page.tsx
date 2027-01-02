@@ -8,14 +8,14 @@ import { SponsorSlot } from "@/components/SponsorSlot";
 import { digitalProducts, getFeaturedMerch } from "@/content/merch/products";
 import { PLATFORM_LABELS } from "@/lib/community";
 import { getFeaturedCommunityPosts } from "@/lib/community-posts";
-import { getDirectoryCounts, getLatestGuides } from "@/lib/content";
+import { getDirectoryCounts, getHomepageGuides } from "@/lib/content";
 import { MERCH_ENABLED } from "@/lib/merch";
 import { DIRECTORY_CATEGORIES } from "@/lib/site";
 
 export default async function HomePage() {
   const [counts, guides, communityPosts] = await Promise.all([
     getDirectoryCounts(),
-    getLatestGuides(4),
+    getHomepageGuides(4),
     getFeaturedCommunityPosts(4),
   ]);
   const featuredMerch = getFeaturedMerch(3);
@@ -42,7 +42,7 @@ export default async function HomePage() {
                 For German Shorthaired Pointer people
               </p>
               <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">
-                A steady home base for training, health, community, and the field.
+                A steady home base for life with a GSP, at home and in the field.
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-stone sm:text-lg">
                 The GSP Hub gathers practical guides, a growing directory of breeders,
@@ -69,6 +69,47 @@ export default async function HomePage() {
       </HeroCarousel>
 
       <Container className="py-12">
+        <div className="grid gap-4 md:grid-cols-2">
+          <Link
+            href="/owners"
+            className="rounded-xl border border-stone-border bg-white p-6 hover:border-forest"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
+              Everyday owners
+            </p>
+            <h2 className="mt-2 font-display text-3xl text-forest">
+              I live with a GSP
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Puppies, crate comfort, suburban yards, travel, health, and the
+              trainers and veterinary resources that make daily life with a GSP work.
+            </p>
+            <p className="mt-4 text-sm font-semibold text-forest">
+              Open the owner guides
+            </p>
+          </Link>
+          <Link
+            href="/field"
+            className="rounded-xl border border-stone-border bg-white p-6 hover:border-forest"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
+              Working and breed community
+            </p>
+            <h2 className="mt-2 font-display text-3xl text-forest">
+              I hunt, trial, breed or rescue
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Field work, NAVHDA and AKC events, clubs, breeders, and rescue
+              resources for people who train, trial, breed, or place GSPs.
+            </p>
+            <p className="mt-4 text-sm font-semibold text-forest">
+              Open the field guides
+            </p>
+          </Link>
+        </div>
+      </Container>
+
+      <Container className="pb-12">
         <SponsorSlot />
       </Container>
 
@@ -111,7 +152,7 @@ export default async function HomePage() {
             <div>
               <h2 className="font-display text-3xl text-forest">Latest guides</h2>
               <p className="mt-2 text-muted">
-                Practical pages written for the first year and the long haul.
+                Practical pages for home life, the first year, and the long haul.
               </p>
             </div>
             <Link href="/guides" className="text-sm font-semibold text-forest">

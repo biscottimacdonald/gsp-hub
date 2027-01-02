@@ -1,6 +1,7 @@
 ---
 title: "Coastal Plains NAVHDA Spring Test 2027 (April 3-4)"
 slug: "coastal-plains-navhda-spring-test-2027"
+audience: "field"
 category: "events"
 summary: "A NAVHDA Natural Ability, Gun Dog, and Utility test weekend hosted by the Coastal Plains Chapter, April 3-4, 2027, in Snow Hill, NC."
 region: "Southeast"

@@ -1,8 +1,8 @@
 export const SITE_NAME = "The GSP Hub";
 export const SITE_TAGLINE =
-  "Training, health, breeders, events, and gear for German Shorthaired Pointer people.";
+  "Home life, training, health, breeders, events, and gear for German Shorthaired Pointer people.";
 export const SITE_DESCRIPTION =
-  "A practical hub for German Shorthaired Pointer owners and enthusiasts: training guides, health basics, a directory of breeders, rescues, trainers, and events, plus field-ready merch.";
+  "A practical hub for German Shorthaired Pointer households and the working breed community: everyday owner guides, training and health basics, a directory of breeders, rescues, trainers, and events.";
 
 /** Legal publisher for CAN-SPAM footers. Change this if the mailing address changes. */
 export const PUBLISHER_LEGAL_NAME = "Harbor Intelligence Group, LLC";
@@ -50,7 +50,7 @@ export const DIRECTORY_CATEGORIES = [
     name: "Trainers & Clubs",
     shortName: "Trainers",
     description:
-      "Versatile-dog trainers, hunt clubs, and organizations that build steady field and home manners.",
+      "Manners trainers, hunt clubs, and organizations that help GSPs live well at home and in the field.",
   },
   {
     slug: "events",
@@ -71,7 +71,7 @@ export const DIRECTORY_CATEGORIES = [
     name: "Health & Training Resources",
     shortName: "Health",
     description:
-      "Screening, first aid, conditioning, and training references worth bookmarking.",
+      "Screening, first aid, poison control, veterinary finders, and training references worth bookmarking.",
   },
 ] as const;
 

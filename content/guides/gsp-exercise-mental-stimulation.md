@@ -4,6 +4,7 @@ slug: "gsp-exercise-mental-stimulation"
 description: "Daily exercise and mental stimulation targets for German Shorthaired Pointers by age, with practical ideas for puppies, adolescents, and adults."
 date: "2026-12-10"
 updated: "2026-12-19"
+audience: "both"
 category: "Training"
 featured: true
 quickAnswer: "GSPs need both movement and brain work. Puppies do best with short play, sniffing, and lots of sleep. Adolescents need structured running plus training, not endless fetch. Healthy adults often need 60 to 120 minutes of mixed activity most days, adjusted for heat, joints, and the individual dog."

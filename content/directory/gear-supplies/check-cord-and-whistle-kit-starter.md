@@ -1,6 +1,7 @@
 ---
 title: "Check Cord and Whistle Starter Kit"
 slug: "check-cord-and-whistle-kit-starter"
+audience: "both"
 category: "gear-supplies"
 summary: "Everyday training tools for a new GSP: a long line or check cord, a whistle, and a simple treat pouch."
 priceRange: "$20–$60"
