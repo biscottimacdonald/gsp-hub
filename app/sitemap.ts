@@ -2,13 +2,15 @@ import type { MetadataRoute } from "next";
 import { merchProducts } from "@/content/merch/products";
 import { getDirectoryEntries, getGuides } from "@/lib/content";
 import { MERCH_ENABLED } from "@/lib/merch";
+import { getReviews } from "@/lib/reviews";
 import { DIRECTORY_CATEGORIES, getSiteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
-  const [entries, guides] = await Promise.all([
+  const [entries, guides, reviews] = await Promise.all([
     getDirectoryEntries(),
     getGuides(),
+    getReviews(),
   ]);
 
   const staticRoutes = [
@@ -17,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/guides",
     "/owners",
     "/field",
+    "/reviews",
+    "/reviews/methodology",
     "/community",
     ...(MERCH_ENABLED ? ["/merch"] : []),
     "/newsletter",
@@ -56,11 +60,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
     : [];
 
+  const reviewRoutes = reviews.map((review) => ({
+    url: `${siteUrl}/reviews/${review.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   return [
     ...staticRoutes,
     ...categoryRoutes,
     ...listingRoutes,
     ...guideRoutes,
+    ...reviewRoutes,
     ...merchRoutes,
   ];
 }

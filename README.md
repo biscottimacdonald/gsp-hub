@@ -1,6 +1,6 @@
 # The GSP Hub
 
-The GSP Hub is a Next.js App Router site for German Shorthaired Pointer owners and enthusiasts. It includes a Markdown directory, practical guides, a From the Field community wall, a merch storefront with waitlist fallback, a newsletter, and contact/sponsor intake.
+The GSP Hub is a Next.js App Router site for German Shorthaired Pointer owners and enthusiasts. It includes a Markdown directory, practical guides, GSP gear and food reviews, a From the Field community wall, a merch storefront with waitlist fallback, a newsletter, and contact/sponsor intake.
 
 This v1 skeleton is ready to deploy on Vercel.
 
@@ -65,7 +65,7 @@ See `content/README.md` for folder names and field notes.
    - `RESEND_REPLY_TO` (optional) — reply-to address for the welcome email. Defaults to `hello@thegsphub.com` when unset. The contact form still uses the submitter's address as reply-to.
    - `NEWSLETTER_UNSUBSCRIBE_SECRET` (optional) — HMAC secret for unsubscribe links. If unset, the app derives a secret from `RESEND_API_KEY`.
 3. Newsletter signups go through `POST /api/newsletter` and `lib/newsletter.ts`. New contacts are created with `segments: [{ id: RESEND_AUDIENCE_ID }]`. If the contact already exists, the app adds them to that segment and resubscribes them only when they submit the signup form again.
-4. Contact inquiries go through `POST /api/contact` and `lib/contact.ts`.
+4. Contact inquiries go through `POST /api/contact` and `lib/contact.ts`. Reader review submissions go through `POST /api/reviews` and the same Resend contact settings. They are emailed for editorial review and are not auto-published.
 5. The welcome email HTML and plain text live in `lib/emails/welcome.ts`. Preview it on `/newsletter`. The shared CAN-SPAM footer lives in `lib/emails/footer.ts` and reads the postal address from `lib/site.ts`.
 6. Welcome emails include a signed `/unsubscribe` link plus `List-Unsubscribe` / `List-Unsubscribe-Post` headers that point at `POST /api/unsubscribe`. A valid token marks the Resend contact as `unsubscribed: true`.
 
@@ -98,6 +98,24 @@ When the switch is off:
 
 To show merch again, set `NEXT_PUBLIC_MERCH_ENABLED=true` and rebuild. No other code change is required.
 
+## Hands-on reviews on/off switch
+
+Hands-on reviews stay hidden by default. `HANDS_ON_REVIEWS_ENABLED` in `lib/hands-on-reviews.ts` is true only when `NEXT_PUBLIC_HANDS_ON_REVIEWS_ENABLED` is exactly `"true"`.
+
+When the switch is off:
+
+- `/reviews` lists researched buyer's guides and any published reader reviews only.
+- Category filters, type filters, and counts exclude hands-on reviews.
+- The "Tested by Scott & Edward" badge and filter are not shown.
+- `/sitemap.xml` excludes hands-on `/reviews/[slug]` URLs.
+- Hands-on review JSON-LD is not emitted.
+- A hands-on `/reviews/[slug]` URL redirects temporarily (307) to `/reviews`.
+- Methodology copy describes hands-on testing as coming soon.
+
+Researched buyer's guides and the reader review submission form stay available in both states.
+
+To show hands-on reviews, set `NEXT_PUBLIC_HANDS_ON_REVIEWS_ENABLED=true` and rebuild. No other code change is required.
+
 ## Wire up Stripe and print-on-demand
 
 Merch lives in `content/merch/products.ts`.
@@ -127,6 +145,7 @@ If a Payment Link is missing, the product page shows **Coming soon** and a newsl
 - `/field` hunt, trial, breed, and rescue landing page
 - `/directory`, `/directory/[category]`, `/directory/[category]/[slug]`
 - `/guides`, `/guides/[slug]`
+- `/reviews`, `/reviews/[slug]`, `/reviews/methodology`
 - `/community` — From the Field curated social posts
 - `/merch`, `/merch/[slug]`, `/merch#digital-products`
 - `/newsletter`

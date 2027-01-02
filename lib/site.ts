@@ -30,6 +30,7 @@ export function getSiteUrl(): string {
 export const NAV_LINKS = [
   { href: "/directory", label: "Directory" },
   { href: "/guides", label: "Guides" },
+  { href: "/reviews", label: "Reviews" },
   { href: "/community", label: "Community" },
   { href: "/merch", label: "Merch" },
   { href: "/newsletter", label: "Newsletter" },
