@@ -55,7 +55,7 @@ export const REVIEW_CATEGORIES = [
 ] as const;
 
 export const REVIEW_TYPE_LABELS: Record<ReviewType, string> = {
-  "hands-on": "Tested by Scott & Edward",
+  "hands-on": "Tested by The GSP Hub",
   researched: "Researched buyer's guide",
   reader: "Reader review",
 };

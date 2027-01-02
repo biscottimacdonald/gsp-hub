@@ -106,11 +106,11 @@ When the switch is off:
 
 - `/reviews` lists researched buyer's guides and any published reader reviews only.
 - Category filters, type filters, and counts exclude hands-on reviews.
-- The "Tested by Scott & Edward" badge and filter are not shown.
+- The "Tested by The GSP Hub" badge and filter are not shown.
 - `/sitemap.xml` excludes hands-on `/reviews/[slug]` URLs.
 - Hands-on review JSON-LD is not emitted.
 - A hands-on `/reviews/[slug]` URL redirects temporarily (307) to `/reviews`.
-- Methodology copy describes hands-on testing as coming soon.
+- `/reviews` and `/reviews/methodology` omit the hands-on review type.
 
 Researched buyer's guides and the reader review submission form stay available in both states.
 

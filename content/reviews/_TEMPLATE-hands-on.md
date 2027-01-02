@@ -1,7 +1,7 @@
 ---
 title: "Hands-on review title"
 slug: "hands-on-review-slug"
-description: "One or two sentences. Say that Scott and Edward used the product. Do not invent results."
+description: "One or two sentences. Say that The GSP Hub used the product. Do not invent results."
 category: "harnesses"
 reviewType: "hands-on"
 audience: "both"
@@ -30,12 +30,12 @@ sources:
 
 Hands-on reviews stay unpublished until `NEXT_PUBLIC_HANDS_ON_REVIEWS_ENABLED=true`. Files that start with `_` are ignored by the site.
 
-## How Scott and Edward tested this
+## How The GSP Hub tested this
 
 Write only what happened. Include:
 
 - Dates and how long the product was used
-- Fit on Edward, a deep-chested, lean GSP: chest, waist, shoulders, and whether it rubbed or shifted
+- Fit on a deep-chested, lean GSP: chest, waist, shoulders, and whether it rubbed or shifted
 - Durability: stitching, hardware, fabric, electronics, or food acceptance, as applicable
 - How it held up on walks, trail, crate, car, or field work
 - Photos of fit and wear (store image files separately; do not invent photos)
