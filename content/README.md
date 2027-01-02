@@ -27,6 +27,8 @@ Rules:
 
 Copy `guides/_TEMPLATE.md` into `guides/`. Include `quickAnswer`, `faq`, and `audience` (`owners`, `field`, or `both`) in frontmatter so the page can render the summary box, FAQPage JSON-LD, and audience filters.
 
+Translated guides live in `guides/de/`, `guides/fr/`, `guides/es/`, and `guides/it/` with the same filename and slug as the English original. If a translation is missing, the English file is used as a fallback.
+
 ## Reviews
 
 Copy a published review or `reviews/_TEMPLATE-hands-on.md` into `reviews/`. Files that start with `_` are ignored.
@@ -41,6 +43,7 @@ Rules:
 - Use `editorRating` only on a real `hands-on` review.
 - Leave `affiliateUrl` as `null` until a real affiliate link exists.
 - Hands-on pages stay hidden unless `NEXT_PUBLIC_HANDS_ON_REVIEWS_ENABLED=true`.
+- Translated researched reviews live in `reviews/de/`, `reviews/fr/`, `reviews/es/`, and `reviews/it/` with the same filename and slug as the English original.
 
 ## Community posts
 

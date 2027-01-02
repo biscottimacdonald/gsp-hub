@@ -1,19 +1,34 @@
 import type { MetadataRoute } from "next";
 import { merchProducts } from "@/content/merch/products";
 import { getDirectoryEntries, getGuides } from "@/lib/content";
+import { LOCALES } from "@/lib/i18n/config";
+import { languageAlternates, absoluteLocaleUrl } from "@/lib/i18n/metadata";
 import { MERCH_ENABLED } from "@/lib/merch";
 import { getReviews } from "@/lib/reviews";
-import { DIRECTORY_CATEGORIES, getSiteUrl } from "@/lib/site";
+import { DIRECTORY_CATEGORIES } from "@/lib/site";
+
+function localizedEntries(
+  path: string,
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+  priority: number,
+): MetadataRoute.Sitemap {
+  const languages = languageAlternates(path);
+  return LOCALES.map((locale) => ({
+    url: absoluteLocaleUrl(locale, path),
+    changeFrequency,
+    priority,
+    alternates: { languages },
+  }));
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = getSiteUrl();
   const [entries, guides, reviews] = await Promise.all([
     getDirectoryEntries(),
     getGuides(),
     getReviews(),
   ]);
 
-  const staticRoutes = [
+  const staticPaths = [
     "",
     "/directory",
     "/guides",
@@ -28,50 +43,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/privacy",
     "/terms",
-  ].map((path) => ({
-    url: `${siteUrl}${path}`,
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
-  }));
-
-  const categoryRoutes = DIRECTORY_CATEGORIES.map((category) => ({
-    url: `${siteUrl}/directory/${category.slug}`,
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }));
-
-  const listingRoutes = entries.map((entry) => ({
-    url: `${siteUrl}/directory/${entry.category}/${entry.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const guideRoutes = guides.map((guide) => ({
-    url: `${siteUrl}/guides/${guide.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const merchRoutes = MERCH_ENABLED
-    ? merchProducts.map((product) => ({
-        url: `${siteUrl}/merch/${product.slug}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.5,
-      }))
-    : [];
-
-  const reviewRoutes = reviews.map((review) => ({
-    url: `${siteUrl}/reviews/${review.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
+  ];
 
   return [
-    ...staticRoutes,
-    ...categoryRoutes,
-    ...listingRoutes,
-    ...guideRoutes,
-    ...reviewRoutes,
-    ...merchRoutes,
+    ...staticPaths.flatMap((path) =>
+      localizedEntries(path, "weekly", path === "" ? 1 : 0.8),
+    ),
+    ...DIRECTORY_CATEGORIES.flatMap((category) =>
+      localizedEntries(`/directory/${category.slug}`, "weekly", 0.7),
+    ),
+    ...entries.flatMap((entry) =>
+      localizedEntries(
+        `/directory/${entry.category}/${entry.slug}`,
+        "monthly",
+        0.6,
+      ),
+    ),
+    ...guides.flatMap((guide) =>
+      localizedEntries(`/guides/${guide.slug}`, "monthly", 0.7),
+    ),
+    ...reviews.flatMap((review) =>
+      localizedEntries(`/reviews/${review.slug}`, "monthly", 0.7),
+    ),
+    ...(MERCH_ENABLED
+      ? merchProducts.flatMap((product) =>
+          localizedEntries(`/merch/${product.slug}`, "monthly", 0.5),
+        )
+      : []),
   ];
 }

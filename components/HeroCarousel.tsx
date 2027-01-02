@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
+import { useLocale } from "@/components/LocaleProvider";
+import { interpolate } from "@/lib/i18n/messages";
 import { HERO_SLIDES } from "@/lib/heroSlides";
 
 const AUTO_ADVANCE_MS = 6000;
@@ -37,6 +39,7 @@ type HeroCarouselProps = {
 };
 
 export function HeroCarousel({ children }: HeroCarouselProps) {
+  const { messages } = useLocale();
   const labelId = useId();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -103,7 +106,7 @@ export function HeroCarousel({ children }: HeroCarouselProps) {
       }}
     >
       <p id={labelId} className="sr-only">
-        German Shorthaired Pointer photo carousel
+        {messages.hero.carousel}
       </p>
 
       <div className="absolute inset-0">
@@ -152,12 +155,12 @@ export function HeroCarousel({ children }: HeroCarouselProps) {
           <button
             type="button"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-parchment/40 bg-[#1F3A2E]/45 text-sm text-parchment hover:bg-[#1F3A2E]/70"
-            aria-label="Previous photo"
+            aria-label={messages.hero.previous}
             onClick={() => goTo(index - 1)}
           >
             ‹
           </button>
-          <div className="flex items-center gap-1.5" aria-label="Hero photos">
+          <div className="flex items-center gap-1.5" aria-label={messages.hero.photos}>
             {HERO_SLIDES.map((slide, slideIndex) => {
               const selected = slideIndex === index;
               return (
@@ -165,7 +168,10 @@ export function HeroCarousel({ children }: HeroCarouselProps) {
                   key={slide.src}
                   type="button"
                   aria-current={selected ? "true" : undefined}
-                  aria-label={`Show photo ${slideIndex + 1} of ${slideCount}`}
+                  aria-label={interpolate(messages.hero.showPhoto, {
+                    index: slideIndex + 1,
+                    count: slideCount,
+                  })}
                   className={`h-2.5 rounded-full transition-[width,background-color] duration-300 ${
                     selected
                       ? "w-6 bg-parchment"
@@ -179,7 +185,7 @@ export function HeroCarousel({ children }: HeroCarouselProps) {
           <button
             type="button"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-parchment/40 bg-[#1F3A2E]/45 text-sm text-parchment hover:bg-[#1F3A2E]/70"
-            aria-label="Next photo"
+            aria-label={messages.hero.next}
             onClick={() => goTo(index + 1)}
           >
             ›
@@ -194,7 +200,10 @@ export function HeroCarousel({ children }: HeroCarouselProps) {
               rel="noreferrer"
               className="underline decoration-parchment/50 underline-offset-2 hover:text-white"
             >
-              Photo by {activeSlide.photographer} / {activeSlide.source}
+              {interpolate(messages.hero.photoBy, {
+                photographer: activeSlide.photographer,
+                source: activeSlide.source,
+              })}
             </a>
           </p>
         ) : null}

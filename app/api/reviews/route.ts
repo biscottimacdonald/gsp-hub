@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { submitReaderReview } from "@/lib/contact";
+import { getMessages } from "@/lib/i18n/messages";
+import { localeFromUnknown } from "@/lib/i18n/request-locale";
 import { isReviewCategory } from "@/lib/review-meta";
 
 export async function POST(request: Request) {
@@ -12,7 +14,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         mode: "preview",
-        message: "We could not read your submission. Please check the form and try again.",
+        message: getMessages("en").readerReview.unreadable,
       },
       { status: 400 },
     );
@@ -23,20 +25,22 @@ export async function POST(request: Request) {
       {
         ok: false,
         mode: "preview",
-        message: "We could not read your submission. Please check the form and try again.",
+        message: getMessages("en").readerReview.unreadable,
       },
       { status: 400 },
     );
   }
 
   const record = body as Record<string, unknown>;
+  const locale = localeFromUnknown(record.locale);
+  const copy = getMessages(locale).readerReview;
   const category = typeof record.category === "string" ? record.category : "";
   if (category && !isReviewCategory(category)) {
     return NextResponse.json(
       {
         ok: false,
         mode: "preview",
-        message: "Please choose a category from the list.",
+        message: copy.needCategoryList,
       },
       { status: 400 },
     );
@@ -54,6 +58,7 @@ export async function POST(request: Request) {
     email: typeof record.email === "string" ? record.email : "",
     consent: record.consent === true,
     honeypot: typeof record.company === "string" ? record.company : "",
+    locale,
   });
 
   return NextResponse.json(result, { status: result.ok ? 200 : 400 });

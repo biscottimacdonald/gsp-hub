@@ -1,22 +1,31 @@
+"use client";
+
+import { useLocale } from "@/components/LocaleProvider";
+import { interpolate } from "@/lib/i18n/messages";
 import type { Review } from "@/lib/types";
 
 export function ReviewDisclosure({ review }: { review: Review }) {
+  const { messages } = useLocale();
   const notes = [
     review.affiliateLinks
-      ? "This page includes affiliate links. If you buy through those links, The GSP Hub may earn a commission at no extra cost to you."
-      : "This page does not use affiliate links.",
-    review.freeSample
-      ? "A free sample was provided for this review."
-      : "No free sample was provided for this review.",
+      ? messages.reviews.affiliateYes
+      : messages.reviews.affiliateNo,
+    review.freeSample ? messages.reviews.sampleYes : messages.reviews.sampleNo,
     review.sponsored
-      ? `This page is sponsored${review.sponsorName ? ` by ${review.sponsorName}` : ""}. Sponsorship does not buy a rating or a ranking.`
-      : "This page is not sponsored.",
+      ? interpolate(messages.reviews.sponsoredYes, {
+          by: review.sponsorName
+            ? interpolate(messages.reviews.sponsoredBy, {
+                name: review.sponsorName,
+              })
+            : "",
+        })
+      : messages.reviews.sponsoredNo,
   ];
 
   return (
     <aside className="rounded-xl border border-stone-border bg-stone p-5">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
-        Disclosure
+        {messages.reviews.disclosure}
       </p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-muted">
         {notes.map((note) => (
@@ -24,8 +33,7 @@ export function ReviewDisclosure({ review }: { review: Review }) {
         ))}
       </ul>
       <p className="mt-3 text-sm leading-6 text-muted">
-        Affiliate relationships, free samples, and sponsorships never buy a
-        rating, a ranking, or a place on this page.
+        {messages.reviews.disclosureFooter}
       </p>
     </aside>
   );

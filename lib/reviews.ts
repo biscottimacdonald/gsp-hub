@@ -16,6 +16,7 @@ import {
   isReviewCategory,
   isReviewType,
 } from "@/lib/review-meta";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import type {
   Review,
   ReviewCategorySlug,
@@ -92,65 +93,102 @@ function isPublicReview(review: Review): boolean {
   return true;
 }
 
-export async function getAllReviews(): Promise<Review[]> {
+async function parseReviewFile(
+  filePath: string,
+  file: string,
+): Promise<Review | null> {
+  const raw = await fs.readFile(filePath, "utf8");
+  const parsed = matter(raw);
+  const data = parsed.data as Record<string, unknown>;
+  const slug = asString(data.slug, file.replace(/\.md$/, ""));
+  const categoryValue = asString(data.category);
+  const reviewTypeValue = asString(data.reviewType);
+  if (!isReviewCategory(categoryValue) || !isReviewType(reviewTypeValue)) {
+    return null;
+  }
+
+  const editorRating =
+    reviewTypeValue === "hands-on" ? asNumber(data.editorRating) : undefined;
+
+  return {
+    slug,
+    title: asString(data.title, slug),
+    description: asString(data.description),
+    category: categoryValue,
+    reviewType: reviewTypeValue,
+    audience: parseAudience(data.audience),
+    products: parseProducts(data.products),
+    editorRating,
+    affiliateLinks: asBoolean(data.affiliateLinks),
+    freeSample: asBoolean(data.freeSample),
+    sponsored: asBoolean(data.sponsored),
+    sponsorName: asString(data.sponsorName) || undefined,
+    updated: asString(data.updated),
+    sources: parseSources(data.sources),
+    featured: asBoolean(data.featured),
+    bodyMarkdown: parsed.content.trim(),
+    bodyHtml: await markdownToHtml(parsed.content),
+  };
+}
+
+export async function getAllReviews(
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<Review[]> {
   "use cache";
   cacheLife("max");
 
-  const files = await readMarkdownFiles(CONTENT_ROOT);
+  const englishFiles = await readMarkdownFiles(CONTENT_ROOT);
+  const localizedDirectory =
+    locale === DEFAULT_LOCALE ? CONTENT_ROOT : path.join(CONTENT_ROOT, locale);
+  const localizedFiles =
+    locale === DEFAULT_LOCALE
+      ? englishFiles
+      : await readMarkdownFiles(localizedDirectory);
+  const localized = new Set(localizedFiles);
   const reviews: Review[] = [];
 
-  for (const file of files) {
-    const raw = await fs.readFile(path.join(CONTENT_ROOT, file), "utf8");
-    const parsed = matter(raw);
-    const data = parsed.data as Record<string, unknown>;
-    const slug = asString(data.slug, file.replace(/\.md$/, ""));
-    const categoryValue = asString(data.category);
-    const reviewTypeValue = asString(data.reviewType);
-    if (!isReviewCategory(categoryValue) || !isReviewType(reviewTypeValue)) {
-      continue;
-    }
-
-    const editorRating =
-      reviewTypeValue === "hands-on" ? asNumber(data.editorRating) : undefined;
-
-    reviews.push({
-      slug,
-      title: asString(data.title, slug),
-      description: asString(data.description),
-      category: categoryValue,
-      reviewType: reviewTypeValue,
-      audience: parseAudience(data.audience),
-      products: parseProducts(data.products),
-      editorRating,
-      affiliateLinks: asBoolean(data.affiliateLinks),
-      freeSample: asBoolean(data.freeSample),
-      sponsored: asBoolean(data.sponsored),
-      sponsorName: asString(data.sponsorName) || undefined,
-      updated: asString(data.updated),
-      sources: parseSources(data.sources),
-      featured: asBoolean(data.featured),
-      bodyMarkdown: parsed.content.trim(),
-      bodyHtml: await markdownToHtml(parsed.content),
-    });
+  for (const file of englishFiles) {
+    const useLocalized = locale !== DEFAULT_LOCALE && localized.has(file);
+    const directory = useLocalized ? localizedDirectory : CONTENT_ROOT;
+    const review = await parseReviewFile(path.join(directory, file), file);
+    if (review) reviews.push(review);
   }
 
   return reviews.sort((a, b) => b.updated.localeCompare(a.updated));
 }
 
-export async function getReviews(): Promise<Review[]> {
-  const reviews = await getAllReviews();
+export async function getReviews(
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<Review[]> {
+  const reviews = await getAllReviews(locale);
   return reviews.filter(isPublicReview);
 }
 
-export async function getReview(slug: string): Promise<Review | undefined> {
-  const reviews = await getAllReviews();
+export async function getReview(
+  slug: string,
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<Review | undefined> {
+  const reviews = await getAllReviews(locale);
   return reviews.find((review) => review.slug === slug);
 }
 
-export async function getReviewCounts(): Promise<
-  Record<ReviewCategorySlug, number>
-> {
-  const reviews = await getReviews();
+export async function hasReviewTranslation(
+  slug: string,
+  locale: Locale,
+): Promise<boolean> {
+  if (locale === DEFAULT_LOCALE) return true;
+  try {
+    await fs.access(path.join(CONTENT_ROOT, locale, `${slug}.md`));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function getReviewCounts(
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<Record<ReviewCategorySlug, number>> {
+  const reviews = await getReviews(locale);
   return REVIEW_CATEGORIES.reduce(
     (counts, category) => {
       counts[category.slug] = reviews.filter(

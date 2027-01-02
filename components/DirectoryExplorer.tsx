@@ -2,11 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { DirectoryCard } from "@/components/DirectoryCard";
+import { useLocale } from "@/components/LocaleProvider";
 import {
-  AUDIENCE_FILTERS,
   matchesAudience,
   type AudienceFilter,
 } from "@/lib/audience";
+import { interpolate } from "@/lib/i18n/messages";
 import {
   DIRECTORY_CATEGORIES,
   DIRECTORY_REGIONS,
@@ -27,12 +28,19 @@ export function DirectoryExplorer({
   initialAudience = "all",
   showRegionFilter = false,
 }: DirectoryExplorerProps) {
+  const { messages } = useLocale();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<DirectoryCategorySlug | "all">(
     initialCategory,
   );
   const [audience, setAudience] = useState<AudienceFilter>(initialAudience);
   const [region, setRegion] = useState<string>("all");
+  const audienceFilters: { value: AudienceFilter; label: string }[] = [
+    { value: "all", label: messages.audience.all },
+    { value: "owners", label: messages.audience.owners },
+    { value: "field", label: messages.audience.field },
+    { value: "both", label: messages.audience.both },
+  ];
 
   const regionEnabled =
     showRegionFilter || category === "breeders-rescues" || category === "all";
@@ -67,18 +75,18 @@ export function DirectoryExplorer({
     <div>
       <div className="flex flex-col gap-4">
         <label className="block">
-          <span className="sr-only">Search directory</span>
+          <span className="sr-only">{messages.directory.search}</span>
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search breeders, trainers, events, gear..."
+            placeholder={messages.directory.searchPlaceholder}
             className="w-full rounded-md border border-stone-border bg-white px-3 py-2 outline-none ring-forest focus:ring-2"
           />
         </label>
 
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Audience">
-          {AUDIENCE_FILTERS.map((item) => (
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label={messages.audience.filter}>
+          {audienceFilters.map((item) => (
             <button
               key={item.value}
               type="button"
@@ -94,7 +102,7 @@ export function DirectoryExplorer({
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Categories">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label={messages.directory.categories}>
           <button
             type="button"
             onClick={() => setCategory("all")}
@@ -104,7 +112,7 @@ export function DirectoryExplorer({
                 : "border border-stone-border bg-white text-forest"
             }`}
           >
-            All
+            {messages.common.all}
           </button>
           {DIRECTORY_CATEGORIES.map((item) => (
             <button
@@ -117,23 +125,23 @@ export function DirectoryExplorer({
                   : "border border-stone-border bg-white text-forest"
               }`}
             >
-              {item.shortName}
+              {messages.directory.category[item.slug].shortName}
             </button>
           ))}
         </div>
 
         {regionEnabled ? (
           <label className="flex max-w-xs flex-col gap-1 text-sm text-muted">
-            Region (Breeders & Rescues)
+            {messages.directory.regionLabel}
             <select
               value={region}
               onChange={(event) => setRegion(event.target.value)}
               className="rounded-md border border-stone-border bg-white px-3 py-2 text-ink"
             >
-              <option value="all">All regions</option>
+              <option value="all">{messages.directory.allRegions}</option>
               {DIRECTORY_REGIONS.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {messages.directory.regions[item]}
                 </option>
               ))}
             </select>
@@ -142,7 +150,12 @@ export function DirectoryExplorer({
       </div>
 
       <p className="mt-6 text-sm text-muted">
-        {filtered.length} listing{filtered.length === 1 ? "" : "s"}
+        {interpolate(
+          filtered.length === 1
+            ? messages.common.listing
+            : messages.common.listings,
+          { count: filtered.length },
+        )}
       </p>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -153,8 +166,7 @@ export function DirectoryExplorer({
 
       {filtered.length === 0 ? (
         <p className="mt-6 rounded-lg border border-stone-border bg-white p-4 text-sm text-muted">
-          No listings match that search yet. Try another category or a shorter
-          query.
+          {messages.directory.empty}
         </p>
       ) : null}
     </div>
