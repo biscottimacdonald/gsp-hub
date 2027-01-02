@@ -39,25 +39,15 @@ export default function ReviewMethodologyPage() {
           <h2>Review types</h2>
           {HANDS_ON_REVIEWS_ENABLED ? (
             <>
-              <h3>Tested by Scott & Edward</h3>
+              <h3>Tested by The GSP Hub</h3>
               <p>
-                Hands-on reviews come after Scott and his GSP Edward use a
-                product. Those pages cover fit on a deep-chested, lean GSP,
-                durability, how the product held up, pros, cons, a rating, and
-                photos when available. A hands-on rating appears only on that
-                review type.
+                Hands-on reviews come after The GSP Hub uses a product. Those
+                pages cover fit on a deep-chested, lean GSP, durability, how the
+                product held up, pros, cons, a rating, and photos when
+                available. A hands-on rating appears only on that review type.
               </p>
             </>
-          ) : (
-            <>
-              <h3>Hands-on testing</h3>
-              <p>
-                Hands-on testing by Scott and Edward is coming soon. Until those
-                reviews are published, this section does not present products as
-                tested by The GSP Hub.
-              </p>
-            </>
-          )}
+          ) : null}
           <h3>Researched buyer&apos;s guide</h3>
           <p>
             We have not tested these products; this guide compares manufacturer

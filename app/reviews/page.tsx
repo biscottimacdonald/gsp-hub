@@ -82,17 +82,11 @@ export default async function ReviewsPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
             {HANDS_ON_REVIEWS_ENABLED ? (
               <li>
-                <strong className="text-forest">Tested by Scott & Edward:</strong>{" "}
+                <strong className="text-forest">Tested by The GSP Hub:</strong>{" "}
                 hands-on notes after real use, including fit on a deep-chested,
                 lean GSP.
               </li>
-            ) : (
-              <li>
-                <strong className="text-forest">Hands-on testing:</strong> coming
-                soon. Scott and Edward will publish fit and durability notes
-                after they use a product.
-              </li>
-            )}
+            ) : null}
             <li>
               <strong className="text-forest">Researched buyer&apos;s guide:</strong>{" "}
               we have not tested these products; the guide compares manufacturer

@@ -90,7 +90,7 @@ export default async function ReviewPage({
           "@type": "Review",
           name: review.title,
           reviewBody: review.description,
-          author: { "@type": "Person", name: "Scott" },
+          author: { "@type": "Organization", name: "The GSP Hub" },
           reviewRating: {
             "@type": "Rating",
             ratingValue: review.editorRating,
