@@ -1,23 +1,24 @@
+"use client";
+
+import { useLocale } from "@/components/LocaleProvider";
 import type { ReviewType } from "@/lib/types";
 
 export function HowWeReviewed({ reviewType }: { reviewType: ReviewType }) {
-  let copy =
-    "We have not tested these products; this guide compares manufacturer specs, sizing guidance, and published sources.";
+  const { messages } = useLocale();
+  let copy = messages.reviews.researchedCopy;
 
   if (reviewType === "hands-on") {
-    copy =
-      "The GSP Hub used this product and recorded fit on a deep-chested, lean GSP, durability, and how it held up. The notes below are from that use, not from manufacturer marketing.";
+    copy = messages.reviews.handsOnCopy;
   }
 
   if (reviewType === "reader") {
-    copy =
-      "This is a reader review. It describes one owner's reported experience and is published only after editorial review. It is not a hands-on test by The GSP Hub.";
+    copy = messages.reviews.readerCopy;
   }
 
   return (
     <aside className="rounded-xl border border-stone-border bg-white p-5">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
-        How we reviewed this
+        {messages.reviews.howReviewed}
       </p>
       <p className="mt-2 leading-7 text-ink">{copy}</p>
     </aside>

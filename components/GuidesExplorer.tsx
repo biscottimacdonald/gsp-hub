@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AudienceBadge } from "@/components/AudienceBadge";
+import { LocaleLink } from "@/components/LocaleLink";
+import { useLocale } from "@/components/LocaleProvider";
 import {
-  AUDIENCE_FILTERS,
   matchesAudience,
   type AudienceFilter,
 } from "@/lib/audience";
+import { interpolate } from "@/lib/i18n/messages";
 import type { Guide } from "@/lib/types";
 
 export function GuidesExplorer({
@@ -17,7 +18,14 @@ export function GuidesExplorer({
   guides: Guide[];
   initialAudience?: AudienceFilter;
 }) {
+  const { messages } = useLocale();
   const [audience, setAudience] = useState<AudienceFilter>(initialAudience);
+  const audienceFilters: { value: AudienceFilter; label: string }[] = [
+    { value: "all", label: messages.audience.all },
+    { value: "owners", label: messages.audience.owners },
+    { value: "field", label: messages.audience.field },
+    { value: "both", label: messages.audience.both },
+  ];
 
   const filtered = useMemo(
     () => guides.filter((guide) => matchesAudience(guide.audience, audience)),
@@ -26,8 +34,8 @@ export function GuidesExplorer({
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Audience">
-        {AUDIENCE_FILTERS.map((item) => (
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={messages.audience.filter}>
+        {audienceFilters.map((item) => (
           <button
             key={item.value}
             type="button"
@@ -44,19 +52,26 @@ export function GuidesExplorer({
       </div>
 
       <p className="mt-6 text-sm text-muted">
-        {filtered.length} guide{filtered.length === 1 ? "" : "s"}
+        {interpolate(
+          filtered.length === 1
+            ? messages.common.guideCount
+            : messages.common.guidesCount,
+          { count: filtered.length },
+        )}
       </p>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {filtered.map((guide) => (
-          <Link
+          <LocaleLink
             key={guide.slug}
             href={`/guides/${guide.slug}`}
             className="rounded-xl border border-stone-border bg-white p-5"
           >
             <div className="flex flex-wrap items-center gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide text-rust">
-                {guide.category}
+                {messages.guides.categories[
+                  guide.category as keyof typeof messages.guides.categories
+                ] ?? guide.category}
               </p>
               <AudienceBadge audience={guide.audience} />
             </div>
@@ -66,13 +81,13 @@ export function GuidesExplorer({
             <p className="mt-2 text-sm leading-6 text-muted">
               {guide.description}
             </p>
-          </Link>
+          </LocaleLink>
         ))}
       </div>
 
       {filtered.length === 0 ? (
         <p className="mt-6 rounded-lg border border-stone-border bg-white p-4 text-sm text-muted">
-          No guides match that audience yet. Try All or another filter.
+          {messages.guides.empty}
         </p>
       ) : null}
     </div>

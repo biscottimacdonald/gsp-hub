@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useLocale } from "@/components/LocaleProvider";
+import { interpolate } from "@/lib/i18n/messages";
 import {
   COMMUNITY_PLATFORMS,
   PLATFORM_LABELS,
@@ -12,14 +14,6 @@ import {
 
 type Filter = "all" | CommunityPlatform;
 
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: "all", label: "All" },
-  ...COMMUNITY_PLATFORMS.map((platform) => ({
-    value: platform,
-    label: PLATFORM_LABELS[platform],
-  })),
-];
-
 function embedHeight(platform: CommunityPlatform): number {
   if (platform === "tiktok") return 740;
   if (platform === "instagram") return 560;
@@ -28,6 +22,7 @@ function embedHeight(platform: CommunityPlatform): number {
 }
 
 function CommunityCard({ post }: { post: CommunityPost }) {
+  const { messages } = useLocale();
   const [embedOpen, setEmbedOpen] = useState(false);
   const live = isLiveCommunityPost(post);
   const embedSrc = live ? getCommunityEmbedSrc(post) : null;
@@ -70,7 +65,7 @@ function CommunityCard({ post }: { post: CommunityPost }) {
               rel="noopener noreferrer"
               className="text-sm font-semibold text-forest hover:underline"
             >
-              View on {platformLabel}
+              {interpolate(messages.community.viewOn, { platform: platformLabel })}
             </a>
             {embedSrc ? (
               <button
@@ -78,14 +73,17 @@ function CommunityCard({ post }: { post: CommunityPost }) {
                 onClick={() => setEmbedOpen(true)}
                 className="rounded-md border border-forest px-3 py-1.5 text-sm font-semibold text-forest"
               >
-                {embedOpen ? "Embed loaded" : "Load Post Embed"}
+                {embedOpen ? messages.community.embedLoaded : messages.community.loadEmbed}
               </button>
             ) : null}
           </div>
           {embedOpen && embedSrc ? (
             <iframe
               src={embedSrc}
-              title={`${platformLabel} post by ${post.authorHandle}`}
+              title={interpolate(messages.community.embedTitle, {
+                platform: platformLabel,
+                handle: post.authorHandle,
+              })}
               className="w-full rounded-lg border border-stone-border bg-parchment"
               style={{ height: embedHeight(post.platform) }}
               loading="lazy"
@@ -96,9 +94,9 @@ function CommunityCard({ post }: { post: CommunityPost }) {
         </div>
       ) : (
         <p className="mt-4 text-sm text-muted">
-          Share a moment with your own dog.{" "}
+          {messages.community.shareMoment}{" "}
           <a href="#share-your-gsp" className="font-semibold text-forest underline">
-            Submit a GSP post
+            {messages.community.submit}
           </a>
           .
         </p>
@@ -108,7 +106,15 @@ function CommunityCard({ post }: { post: CommunityPost }) {
 }
 
 export function CommunityFeed({ posts }: { posts: CommunityPost[] }) {
+  const { messages } = useLocale();
   const [filter, setFilter] = useState<Filter>("all");
+  const filters: { value: Filter; label: string }[] = [
+    { value: "all", label: messages.common.all },
+    ...COMMUNITY_PLATFORMS.map((platform) => ({
+      value: platform,
+      label: PLATFORM_LABELS[platform],
+    })),
+  ];
 
   const filtered = useMemo(() => {
     if (filter === "all") return posts;
@@ -119,17 +125,16 @@ export function CommunityFeed({ posts }: { posts: CommunityPost[] }) {
     return (
       <div className="rounded-xl border border-stone-border bg-white p-5">
         <h2 className="font-display text-2xl text-forest">
-          Be the first to share your GSP
+          {messages.community.emptyTitle}
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted">
-          Our first community posts are coming soon. Send us a public photo or
-          video of your dog, and we will review it for From the Field.
+          {messages.community.emptyBody}
         </p>
         <a
           href="#share-your-gsp"
           className="mt-3 inline-block text-sm font-semibold text-rust underline"
         >
-          Submit a GSP post
+          {messages.community.submit}
         </a>
       </div>
     );
@@ -140,9 +145,9 @@ export function CommunityFeed({ posts }: { posts: CommunityPost[] }) {
       <div
         className="flex flex-wrap gap-2"
         role="tablist"
-        aria-label="Filter community posts by platform"
+        aria-label={messages.community.filterAria}
       >
-        {FILTERS.map((item) => {
+        {filters.map((item) => {
           const active = filter === item.value;
           return (
             <button
@@ -171,8 +176,7 @@ export function CommunityFeed({ posts }: { posts: CommunityPost[] }) {
         </div>
       ) : (
         <p className="mt-6 rounded-xl border border-stone-border bg-white p-5 text-sm text-muted">
-          No posts on this platform yet. Try another filter, or submit a GSP
-          post below.
+          {messages.community.noPlatform}
         </p>
       )}
     </div>

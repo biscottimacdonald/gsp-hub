@@ -1,10 +1,13 @@
+"use client";
+
+import { useLocale } from "@/components/LocaleProvider";
+
 export function AffiliateBanner() {
+  const { messages } = useLocale();
   return (
     <div className="rounded-lg border border-stone-border bg-stone px-4 py-3 text-sm leading-6 text-muted">
-      <strong className="text-forest">Affiliate disclosure.</strong> Some gear
-      listings may include affiliate links. If you buy through those links, The
-      GSP Hub may earn a commission at no extra cost to you. Affiliate relationships
-      do not determine ranking or inclusion.
+      <strong className="text-forest">{messages.affiliateBanner.title}</strong>{" "}
+      {messages.affiliateBanner.body}
     </div>
   );
 }

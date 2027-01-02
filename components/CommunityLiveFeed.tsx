@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLocale } from "@/components/LocaleProvider";
 
 type CommunityLiveFeedProps = {
   beholdFeedId?: string;
@@ -62,6 +63,7 @@ export function CommunityLiveFeed({
   beholdFeedId,
   curatorFeedId,
 }: CommunityLiveFeedProps) {
+  const { messages } = useLocale();
   const beholdHostRef = useRef<HTMLDivElement>(null);
   const curatorReady = Boolean(curatorFeedId);
 
@@ -113,10 +115,10 @@ export function CommunityLiveFeed({
       {beholdFeedId ? (
         <section className="rounded-xl border border-stone-border bg-white p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
-            Live feed
+            {messages.community.liveFeed}
           </p>
           <h2 className="mt-2 font-display text-2xl text-forest">
-            Latest on Instagram
+            {messages.community.latestInstagram}
           </h2>
           <div ref={beholdHostRef} className="mt-4 min-h-40" />
         </section>
@@ -125,10 +127,10 @@ export function CommunityLiveFeed({
       {curatorReady && curatorFeedId ? (
         <section className="rounded-xl border border-stone-border bg-white p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rust">
-            Live feed
+            {messages.community.liveFeed}
           </p>
           <h2 className="mt-2 font-display text-2xl text-forest">
-            Latest social posts
+            {messages.community.latestSocial}
           </h2>
           <div id="curator-feed" className="mt-4 min-h-40">
             <a
@@ -137,7 +139,7 @@ export function CommunityLiveFeed({
               rel="noopener noreferrer"
               className="text-xs text-muted underline"
             >
-              Powered by Curator.io
+              {messages.community.poweredBy}
             </a>
           </div>
         </section>

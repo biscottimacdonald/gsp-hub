@@ -138,6 +138,17 @@ To go live:
 
 If a Payment Link is missing, the product page shows **Coming soon** and a newsletter signup, which posts to `/api/newsletter` with a merch waitlist tag.
 
+## Languages
+
+English stays on the current unprefixed URLs. German, French, Spanish, and Italian use `/de`, `/fr`, `/es`, and `/it` prefixes.
+
+- UI strings live in `messages/{locale}.json`.
+- Translated guides live in `content/guides/{locale}/`.
+- Translated researched reviews live in `content/reviews/{locale}/`.
+- Directory listing bodies, events, newsletter emails, `/privacy`, and `/terms` stay in English. Localized pages add a short note where needed.
+- On a first visit to an English URL, the site may redirect with 307 from the `Accept-Language` header. The `NEXT_LOCALE` cookie stores the visitor's choice, including English.
+- Crawlers and requests without `Accept-Language` stay on English.
+
 ## Project map
 
 - `/` homepage

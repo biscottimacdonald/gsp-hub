@@ -2,6 +2,8 @@ import { Resend } from "resend";
 import { renderWelcomeEmail } from "@/lib/emails/welcome";
 import { getReplyToEmail, getSiteUrl } from "@/lib/site";
 import { getUnsubscribeApiUrl } from "@/lib/unsubscribe";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getMessages } from "@/lib/i18n/messages";
 import type { NewsletterResult } from "@/lib/types";
 
 export type NewsletterSignupInput = {
@@ -9,6 +11,7 @@ export type NewsletterSignupInput = {
   tags?: string[];
   source?: string;
   productSlug?: string;
+  locale?: Locale;
 };
 
 function isValidEmail(email: string): boolean {
@@ -52,6 +55,7 @@ async function addExistingContactToSegment(
   resend: Resend,
   email: string,
   segmentId: string,
+  saveRetry: string,
 ): Promise<NewsletterResult | null> {
   const added = await resend.contacts.segments.add({
     email,
@@ -62,7 +66,7 @@ async function addExistingContactToSegment(
     return {
       ok: false,
       mode: "live",
-      message: "We could not save that signup. Please try again shortly.",
+      message: saveRetry,
     };
   }
 
@@ -71,7 +75,7 @@ async function addExistingContactToSegment(
     return {
       ok: false,
       mode: "live",
-      message: "We could not save that signup. Please try again shortly.",
+      message: saveRetry,
     };
   }
 
@@ -85,7 +89,7 @@ async function addExistingContactToSegment(
       return {
         ok: false,
         mode: "live",
-        message: "We could not save that signup. Please try again shortly.",
+        message: saveRetry,
       };
     }
   }
@@ -103,12 +107,13 @@ export async function subscribeToNewsletter(
   input: NewsletterSignupInput,
 ): Promise<NewsletterResult> {
   const email = input.email.trim().toLowerCase();
+  const copy = getMessages(input.locale ?? DEFAULT_LOCALE).newsletter;
 
   if (!isValidEmail(email)) {
     return {
       ok: false,
       mode: "preview",
-      message: "Please enter a valid email address.",
+      message: copy.invalidEmail,
     };
   }
 
@@ -116,8 +121,7 @@ export async function subscribeToNewsletter(
     return {
       ok: false,
       mode: "preview",
-      message:
-        "We could not save your signup right now. Please try again later.",
+      message: copy.saveFail,
     };
   }
 
@@ -139,7 +143,7 @@ export async function subscribeToNewsletter(
       return {
         ok: false,
         mode: "live",
-        message: "We could not save that signup. Please try again shortly.",
+        message: copy.saveRetry,
       };
     }
 
@@ -147,6 +151,7 @@ export async function subscribeToNewsletter(
       resend,
       email,
       segmentId,
+      copy.saveRetry,
     );
     if (existingResult) return existingResult;
   }
@@ -177,14 +182,13 @@ export async function subscribeToNewsletter(
     return {
       ok: true,
       mode: "live",
-      message:
-        "You are on the list. The welcome email could not be sent just now, but your signup was saved.",
+      message: copy.welcomeFail,
     };
   }
 
   return {
     ok: true,
     mode: "live",
-    message: "You are on the list. Check your inbox for a short welcome note.",
+    message: copy.success,
   };
 }

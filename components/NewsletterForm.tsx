@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useLocale } from "@/components/LocaleProvider";
 
 type NewsletterFormProps = {
   source: string;
@@ -20,12 +21,14 @@ export function NewsletterForm({
   source,
   tags = ["newsletter"],
   productSlug,
-  submitLabel = "Join the list",
+  submitLabel,
   compact = false,
 }: NewsletterFormProps) {
+  const { locale, messages } = useLocale();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<ApiResponse | null>(null);
   const [pending, setPending] = useState(false);
+  const label = submitLabel ?? messages.newsletter.join;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,7 +39,7 @@ export function NewsletterForm({
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, tags, source, productSlug }),
+        body: JSON.stringify({ email, tags, source, productSlug, locale }),
       });
       const data = (await response.json()) as ApiResponse;
       setStatus(data);
@@ -45,7 +48,7 @@ export function NewsletterForm({
       setStatus({
         ok: false,
         mode: "preview",
-        message: "Something went wrong. Please try again.",
+        message: messages.common.somethingWrong,
       });
     } finally {
       setPending(false);
@@ -56,7 +59,7 @@ export function NewsletterForm({
     <form onSubmit={onSubmit} className="w-full">
       <div className={`flex ${compact ? "flex-col gap-2 sm:flex-row" : "flex-col gap-3 sm:flex-row"}`}>
         <label className="sr-only" htmlFor={`email-${source}`}>
-          Email address
+          {messages.newsletter.emailAddress}
         </label>
         <input
           id={`email-${source}`}
@@ -64,7 +67,7 @@ export function NewsletterForm({
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          placeholder="you@example.com"
+          placeholder={messages.newsletter.placeholder}
           className="min-w-0 flex-1 rounded-md border border-stone-border bg-white px-3 py-2 text-ink outline-none ring-forest focus:ring-2"
         />
         <button
@@ -72,7 +75,7 @@ export function NewsletterForm({
           disabled={pending}
           className="rounded-md bg-rust px-4 py-2 text-sm font-semibold text-white hover:bg-forest disabled:opacity-60"
         >
-          {pending ? "Sending..." : submitLabel}
+          {pending ? messages.common.sending : label}
         </button>
       </div>
       {status ? (

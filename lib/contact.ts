@@ -1,4 +1,6 @@
 import { Resend } from "resend";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { getMessages } from "@/lib/i18n/messages";
 import type { ContactResult, InquiryType } from "@/lib/types";
 
 export type ContactInput = {
@@ -6,6 +8,7 @@ export type ContactInput = {
   email: string;
   inquiryType: InquiryType;
   message: string;
+  locale?: Locale;
 };
 
 export type ReaderReviewInput = {
@@ -20,6 +23,7 @@ export type ReaderReviewInput = {
   email: string;
   consent: boolean;
   honeypot: string;
+  locale?: Locale;
 };
 
 const INQUIRY_LABELS: Record<InquiryType, string> = {
@@ -51,12 +55,14 @@ export async function submitContactInquiry(
   const name = input.name.trim();
   const email = input.email.trim().toLowerCase();
   const message = input.message.trim();
+  const locale = input.locale ?? DEFAULT_LOCALE;
+  const copy = getMessages(locale).contact;
 
   if (name.length < 2) {
     return {
       ok: false,
       mode: "preview",
-      message: "Please enter your name.",
+      message: copy.needName,
     };
   }
 
@@ -64,7 +70,7 @@ export async function submitContactInquiry(
     return {
       ok: false,
       mode: "preview",
-      message: "Please enter a valid email address.",
+      message: copy.invalidEmail,
     };
   }
 
@@ -72,7 +78,7 @@ export async function submitContactInquiry(
     return {
       ok: false,
       mode: "preview",
-      message: "Please include a short message so we know how to help.",
+      message: copy.needMessage,
     };
   }
 
@@ -80,8 +86,7 @@ export async function submitContactInquiry(
     return {
       ok: false,
       mode: "preview",
-      message:
-        "We could not send your message right now. Please try again later or email hello@thegsphub.com.",
+      message: copy.sendFail,
     };
   }
 
@@ -99,12 +104,14 @@ export async function submitContactInquiry(
       `Name: ${name}`,
       `Email: ${email}`,
       `Inquiry type: ${label}`,
+      `Locale: ${locale}`,
       "",
       message,
     ].join("\n"),
     html: `<p><strong>Name:</strong> ${escapeHtml(name)}</p>
 <p><strong>Email:</strong> ${escapeHtml(email)}</p>
 <p><strong>Inquiry type:</strong> ${escapeHtml(label)}</p>
+<p><strong>Locale:</strong> ${escapeHtml(locale)}</p>
 <p>${escapeHtml(message).replaceAll("\n", "<br />")}</p>`,
   });
 
@@ -112,26 +119,28 @@ export async function submitContactInquiry(
     return {
       ok: false,
       mode: "live",
-      message: "We could not send that message. Please try again shortly.",
+      message: copy.sendRetry,
     };
   }
 
   return {
     ok: true,
     mode: "live",
-    message: "Thanks. Your inquiry is in, and we will reply by email.",
+    message: copy.success,
   };
 }
 
 export async function submitReaderReview(
   input: ReaderReviewInput,
 ): Promise<ContactResult> {
+  const locale = input.locale ?? DEFAULT_LOCALE;
+  const copy = getMessages(locale).readerReview;
+
   if (input.honeypot.trim()) {
     return {
       ok: true,
       mode: "preview",
-      message:
-        "Thanks. Your reader review was received and will be reviewed before any publication.",
+      message: copy.honeypot,
     };
   }
 
@@ -149,7 +158,7 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "preview",
-      message: "Please enter the product name.",
+      message: copy.needProduct,
     };
   }
 
@@ -157,7 +166,7 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "preview",
-      message: "Please enter the brand.",
+      message: copy.needBrand,
     };
   }
 
@@ -165,7 +174,7 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "preview",
-      message: "Please choose a category.",
+      message: copy.needCategory,
     };
   }
 
@@ -173,7 +182,7 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "preview",
-      message: "Please include how long you used the product and your dog's age and weight.",
+      message: copy.needDetails,
     };
   }
 
@@ -181,7 +190,7 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "preview",
-      message: "Please write a short review of at least 20 characters.",
+      message: copy.needReview,
     };
   }
 
@@ -189,7 +198,7 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "preview",
-      message: "Please enter a valid email address.",
+      message: copy.invalidEmail,
     };
   }
 
@@ -197,8 +206,7 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "preview",
-      message:
-        "Please confirm this is your honest experience and that you were not compensated.",
+      message: copy.needConsent,
     };
   }
 
@@ -206,8 +214,7 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "preview",
-      message:
-        "We could not send your review right now. Please try again later or email hello@thegsphub.com.",
+      message: copy.sendFail,
     };
   }
 
@@ -231,6 +238,7 @@ export async function submitReaderReview(
       `How long used: ${howLongUsed}`,
       `Dog age: ${dogAge}`,
       `Dog weight: ${dogWeight}`,
+      `Locale: ${locale}`,
       "Consent: honest experience, no compensation",
       "",
       reviewText,
@@ -244,6 +252,7 @@ export async function submitReaderReview(
 <p><strong>How long used:</strong> ${escapeHtml(howLongUsed)}</p>
 <p><strong>Dog age:</strong> ${escapeHtml(dogAge)}</p>
 <p><strong>Dog weight:</strong> ${escapeHtml(dogWeight)}</p>
+<p><strong>Locale:</strong> ${escapeHtml(locale)}</p>
 <p><strong>Consent:</strong> honest experience, no compensation</p>
 <p>${escapeHtml(reviewText).replaceAll("\n", "<br />")}</p>`,
   });
@@ -252,15 +261,14 @@ export async function submitReaderReview(
     return {
       ok: false,
       mode: "live",
-      message: "We could not send that review. Please try again shortly.",
+      message: copy.sendRetry,
     };
   }
 
   return {
     ok: true,
     mode: "live",
-    message:
-      "Thanks. Your reader review is in. We review submissions before anything is published.",
+    message: copy.success,
   };
 }
 

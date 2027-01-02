@@ -16,6 +16,7 @@ import {
   type DirectoryCategorySlug,
   type DirectoryRegion,
 } from "@/lib/site";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import type { DirectoryEntry, FaqItem, Guide } from "@/lib/types";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
@@ -120,48 +121,80 @@ export async function getDirectoryCounts(): Promise<
   );
 }
 
-export async function getGuides(): Promise<Guide[]> {
+async function parseGuideFile(filePath: string, file: string): Promise<Guide> {
+  const raw = await fs.readFile(filePath, "utf8");
+  const parsed = matter(raw);
+  const data = parsed.data as Record<string, unknown>;
+  const slug = asString(data.slug, file.replace(/\.md$/, ""));
+
+  return {
+    slug,
+    title: asString(data.title, slug),
+    description: asString(data.description),
+    date: asString(data.date),
+    updated: asString(data.updated) || undefined,
+    category: asString(data.category, "Guide"),
+    audience: parseAudience(data.audience),
+    quickAnswer: asString(data.quickAnswer),
+    faq: parseFaq(data.faq),
+    featured: asBoolean(data.featured),
+    bodyMarkdown: parsed.content.trim(),
+    bodyHtml: await markdownToHtml(parsed.content),
+  };
+}
+
+export async function getGuides(locale: Locale = DEFAULT_LOCALE): Promise<Guide[]> {
   "use cache";
   cacheLife("max");
 
-  const directory = path.join(CONTENT_ROOT, "guides");
-  const files = await readMarkdownFiles(directory);
+  const englishDirectory = path.join(CONTENT_ROOT, "guides");
+  const englishFiles = await readMarkdownFiles(englishDirectory);
+  const localizedDirectory =
+    locale === DEFAULT_LOCALE
+      ? englishDirectory
+      : path.join(CONTENT_ROOT, "guides", locale);
+  const localizedFiles =
+    locale === DEFAULT_LOCALE
+      ? englishFiles
+      : await readMarkdownFiles(localizedDirectory);
+  const localized = new Set(localizedFiles);
   const guides: Guide[] = [];
 
-  for (const file of files) {
-    const raw = await fs.readFile(path.join(directory, file), "utf8");
-    const parsed = matter(raw);
-    const data = parsed.data as Record<string, unknown>;
-    const slug = asString(data.slug, file.replace(/\.md$/, ""));
-
-    guides.push({
-      slug,
-      title: asString(data.title, slug),
-      description: asString(data.description),
-      date: asString(data.date),
-      updated: asString(data.updated) || undefined,
-      category: asString(data.category, "Guide"),
-      audience: parseAudience(data.audience),
-      quickAnswer: asString(data.quickAnswer),
-      faq: parseFaq(data.faq),
-      featured: asBoolean(data.featured),
-      bodyMarkdown: parsed.content.trim(),
-      bodyHtml: await markdownToHtml(parsed.content),
-    });
+  for (const file of englishFiles) {
+    const useLocalized = locale !== DEFAULT_LOCALE && localized.has(file);
+    const directory = useLocalized ? localizedDirectory : englishDirectory;
+    guides.push(await parseGuideFile(path.join(directory, file), file));
   }
 
   return guides.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function getGuide(slug: string): Promise<Guide | undefined> {
-  const guides = await getGuides();
+export async function getGuide(
+  slug: string,
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<Guide | undefined> {
+  const guides = await getGuides(locale);
   return guides.find((guide) => guide.slug === slug);
+}
+
+export async function hasGuideTranslation(
+  slug: string,
+  locale: Locale,
+): Promise<boolean> {
+  if (locale === DEFAULT_LOCALE) return true;
+  try {
+    await fs.access(path.join(CONTENT_ROOT, "guides", locale, `${slug}.md`));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function getGuidesByAudience(
   audience: Audience,
+  locale: Locale = DEFAULT_LOCALE,
 ): Promise<Guide[]> {
-  const guides = await getGuides();
+  const guides = await getGuides(locale);
   return guides.filter(
     (guide) => guide.audience === audience || guide.audience === "both",
   );
@@ -176,8 +209,11 @@ export async function getDirectoryEntriesByAudience(
   );
 }
 
-export async function getHomepageGuides(limit = 4): Promise<Guide[]> {
-  const guides = await getGuides();
+export async function getHomepageGuides(
+  limit = 4,
+  locale: Locale = DEFAULT_LOCALE,
+): Promise<Guide[]> {
+  const guides = await getGuides(locale);
   const ownerGuides = guides.filter((guide) => guide.audience === "owners");
   const sharedOrField = guides.filter((guide) => guide.audience !== "owners");
   const mixed: Guide[] = [];

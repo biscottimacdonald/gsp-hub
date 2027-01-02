@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useLocale } from "@/components/LocaleProvider";
 import {
   COMMUNITY_PLATFORMS,
   PLATFORM_LABELS,
@@ -24,6 +25,7 @@ function isHttpUrl(value: string): boolean {
 }
 
 export function CommunitySubmitForm() {
+  const { locale, messages } = useLocale();
   const [platform, setPlatform] = useState<CommunityPlatform>("instagram");
   const [status, setStatus] = useState<ApiResponse | null>(null);
   const [pending, setPending] = useState(false);
@@ -41,7 +43,7 @@ export function CommunitySubmitForm() {
       setStatus({
         ok: false,
         mode: "preview",
-        message: "Please enter your name or handle.",
+        message: messages.community.needName,
       });
       return;
     }
@@ -50,7 +52,7 @@ export function CommunitySubmitForm() {
       setStatus({
         ok: false,
         mode: "preview",
-        message: "Please paste a public Instagram, TikTok, X, or Facebook URL.",
+        message: messages.community.needUrl,
       });
       return;
     }
@@ -75,6 +77,7 @@ export function CommunitySubmitForm() {
           email,
           inquiryType: "general",
           message,
+          locale,
         }),
       });
       const result = (await response.json()) as ApiResponse;
@@ -84,8 +87,8 @@ export function CommunitySubmitForm() {
               ...result,
               message:
                 result.mode === "preview"
-                  ? "We could not send your GSP post right now. Please try again later or email hello@thegsphub.com."
-                  : "Thanks. Your GSP post is in, and we will review it for From the Field.",
+                  ? messages.community.previewFail
+                  : messages.community.success,
             }
           : result,
       );
@@ -97,7 +100,7 @@ export function CommunitySubmitForm() {
       setStatus({
         ok: false,
         mode: "preview",
-        message: "Something went wrong. Please try again.",
+        message: messages.common.somethingWrong,
       });
     } finally {
       setPending(false);
@@ -107,7 +110,7 @@ export function CommunitySubmitForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <label className="block text-sm">
-        Name / Handle
+        {messages.community.nameHandle}
         <input
           name="name"
           required
@@ -115,7 +118,7 @@ export function CommunitySubmitForm() {
         />
       </label>
       <label className="block text-sm">
-        Email
+        {messages.common.email}
         <input
           name="email"
           type="email"
@@ -124,7 +127,7 @@ export function CommunitySubmitForm() {
         />
       </label>
       <label className="block text-sm">
-        Platform
+        {messages.community.platform}
         <select
           value={platform}
           onChange={(event) => {
@@ -141,7 +144,7 @@ export function CommunitySubmitForm() {
         </select>
       </label>
       <label className="block text-sm">
-        Post URL
+        {messages.community.postUrl}
         <input
           name="postUrl"
           type="url"
@@ -151,7 +154,7 @@ export function CommunitySubmitForm() {
         />
       </label>
       <label className="block text-sm">
-        Short note
+        {messages.community.note}
         <textarea
           name="note"
           rows={3}
@@ -163,7 +166,7 @@ export function CommunitySubmitForm() {
         disabled={pending}
         className="rounded-md bg-forest px-4 py-2 text-sm font-semibold text-parchment disabled:opacity-60"
       >
-        {pending ? "Sending..." : "Submit a GSP post"}
+        {pending ? messages.common.sending : messages.community.submit}
       </button>
       {status ? (
         <p
