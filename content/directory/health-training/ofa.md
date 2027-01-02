@@ -1,6 +1,7 @@
 ---
 title: "Orthopedic Foundation for Animals (OFA)"
 slug: "ofa"
+audience: "both"
 category: "health-training"
 summary: "A widely used registry for canine health screening, including hips, elbows, eyes, cardiac, and other breed-relevant tests."
 location: "National"

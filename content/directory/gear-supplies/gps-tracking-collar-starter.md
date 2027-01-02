@@ -1,6 +1,7 @@
 ---
 title: "GPS Tracking Collar"
 slug: "gps-tracking-collar-starter"
+audience: "field"
 category: "gear-supplies"
 summary: "What to consider when choosing a GPS tracking collar for a wide-ranging GSP."
 priceRange: "$150–$900+"

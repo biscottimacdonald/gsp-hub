@@ -1,3 +1,4 @@
+import type { Audience } from "@/lib/audience";
 import type { DirectoryCategorySlug, DirectoryRegion } from "@/lib/site";
 
 export type FaqItem = {
@@ -14,6 +15,7 @@ export type DirectoryEntry = {
   location?: string;
   website?: string;
   tags: string[];
+  audience: Audience;
   isPlaceholder: boolean;
   featured: boolean;
   affiliateUrl?: string;
@@ -30,6 +32,7 @@ export type Guide = {
   date: string;
   updated?: string;
   category: string;
+  audience: Audience;
   quickAnswer: string;
   faq: FaqItem[];
   featured: boolean;
@@ -50,8 +53,6 @@ export type ReviewCategorySlug =
   | "health-grooming";
 
 export type ReviewType = "hands-on" | "researched" | "reader";
-
-export type ReviewAudience = "owners" | "field" | "both";
 
 export type ReviewProduct = {
   name: string;
@@ -75,7 +76,7 @@ export type Review = {
   description: string;
   category: ReviewCategorySlug;
   reviewType: ReviewType;
-  audience: ReviewAudience;
+  audience: Audience;
   products: ReviewProduct[];
   editorRating?: number;
   affiliateLinks: boolean;

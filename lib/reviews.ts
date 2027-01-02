@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { cacheLife } from "next/cache";
+import { parseAudience } from "@/lib/audience";
 import { HANDS_ON_REVIEWS_ENABLED } from "@/lib/hands-on-reviews";
 import {
   asBoolean,
@@ -12,7 +13,6 @@ import {
 } from "@/lib/markdown";
 import {
   REVIEW_CATEGORIES,
-  isReviewAudience,
   isReviewCategory,
   isReviewType,
 } from "@/lib/review-meta";
@@ -24,12 +24,10 @@ import type {
 } from "@/lib/types";
 
 export {
-  REVIEW_AUDIENCE_LABELS,
   REVIEW_CATEGORIES,
   REVIEW_TYPE_LABELS,
   getReviewCategoryMeta,
   getVisibleReviewTypes,
-  isReviewAudience,
   isReviewCategory,
   isReviewType,
 } from "@/lib/review-meta";
@@ -108,7 +106,6 @@ export async function getAllReviews(): Promise<Review[]> {
     const slug = asString(data.slug, file.replace(/\.md$/, ""));
     const categoryValue = asString(data.category);
     const reviewTypeValue = asString(data.reviewType);
-    const audienceValue = asString(data.audience, "both");
     if (!isReviewCategory(categoryValue) || !isReviewType(reviewTypeValue)) {
       continue;
     }
@@ -122,7 +119,7 @@ export async function getAllReviews(): Promise<Review[]> {
       description: asString(data.description),
       category: categoryValue,
       reviewType: reviewTypeValue,
-      audience: isReviewAudience(audienceValue) ? audienceValue : "both",
+      audience: parseAudience(data.audience),
       products: parseProducts(data.products),
       editorRating,
       affiliateLinks: asBoolean(data.affiliateLinks),

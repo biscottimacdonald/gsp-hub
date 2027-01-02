@@ -1,6 +1,7 @@
 ---
 title: "GSP Rescue New England"
 slug: "gsp-rescue-new-england"
+audience: "both"
 category: "breeders-rescues"
 summary: "An all-volunteer, foster-based 501(c)(3) GSP rescue operating across the six New England states."
 region: "Northeast"

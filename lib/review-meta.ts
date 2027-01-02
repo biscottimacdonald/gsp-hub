@@ -1,9 +1,5 @@
 import { HANDS_ON_REVIEWS_ENABLED } from "@/lib/hands-on-reviews";
-import type {
-  ReviewAudience,
-  ReviewCategorySlug,
-  ReviewType,
-} from "@/lib/types";
+import type { ReviewCategorySlug, ReviewType } from "@/lib/types";
 
 export const REVIEW_CATEGORIES = [
   {
@@ -64,22 +60,12 @@ export const REVIEW_TYPE_LABELS: Record<ReviewType, string> = {
   reader: "Reader review",
 };
 
-export const REVIEW_AUDIENCE_LABELS: Record<ReviewAudience, string> = {
-  owners: "Owners",
-  field: "Field",
-  both: "Owners & field",
-};
-
 export function isReviewCategory(value: string): value is ReviewCategorySlug {
   return REVIEW_CATEGORIES.some((category) => category.slug === value);
 }
 
 export function isReviewType(value: string): value is ReviewType {
   return value === "hands-on" || value === "researched" || value === "reader";
-}
-
-export function isReviewAudience(value: string): value is ReviewAudience {
-  return value === "owners" || value === "field" || value === "both";
 }
 
 export function getReviewCategoryMeta(slug: ReviewCategorySlug) {

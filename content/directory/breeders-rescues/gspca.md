@@ -1,6 +1,7 @@
 ---
 title: "German Shorthaired Pointer Club of America (GSPCA)"
 slug: "gspca"
+audience: "both"
 category: "breeders-rescues"
 summary: "The AKC parent club for the German Shorthaired Pointer, with breed information, breeder listings, rescue resources, and national events."
 region: "National"

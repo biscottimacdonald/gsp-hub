@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AudienceBadge } from "@/components/AudienceBadge";
 import { Container } from "@/components/Container";
 import { JsonLd } from "@/components/JsonLd";
 import { getGuide, getGuides } from "@/lib/content";
@@ -72,9 +73,12 @@ export default async function GuidePage({
             Guides
           </Link>
         </p>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-rust">
-          {guide.category}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-rust">
+            {guide.category}
+          </p>
+          <AudienceBadge audience={guide.audience} />
+        </div>
         <h1 className="mt-2 max-w-3xl font-display text-4xl text-forest">
           {guide.title}
         </h1>

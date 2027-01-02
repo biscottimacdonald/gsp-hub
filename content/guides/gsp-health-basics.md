@@ -4,6 +4,7 @@ slug: "gsp-health-basics"
 description: "A practical German Shorthaired Pointer health guide covering bloat/GDV warning signs, joint care, ear care, and seasonal field safety."
 date: "2026-12-06"
 updated: "2026-12-19"
+audience: "both"
 category: "Health"
 featured: true
 quickAnswer: "Learn the emergency signs of bloat/GDV, keep ears clean and dry after water work, protect growing and aging joints, and adjust field days for heat, cold, and cover. This guide is educational. For a sick or painful dog, call a veterinarian or emergency hospital."

@@ -12,7 +12,9 @@ Copy `directory/_TEMPLATE.md` into one of:
 - `directory/gear-supplies/`
 - `directory/health-training/`
 
-Required frontmatter: `title`, `slug`, `category`, `summary`.
+Required frontmatter: `title`, `slug`, `category`, `summary`, `audience`.
+
+`audience` is `owners` (everyday pet households), `field` (hunt, trial, breed, rescue), or `both`.
 
 Rules:
 
@@ -23,13 +25,15 @@ Rules:
 
 ## Guides
 
-Copy `guides/_TEMPLATE.md` into `guides/`. Include `quickAnswer` and `faq` in frontmatter so the page can render the summary box and FAQPage JSON-LD.
+Copy `guides/_TEMPLATE.md` into `guides/`. Include `quickAnswer`, `faq`, and `audience` (`owners`, `field`, or `both`) in frontmatter so the page can render the summary box, FAQPage JSON-LD, and audience filters.
 
 ## Reviews
 
 Copy a published review or `reviews/_TEMPLATE-hands-on.md` into `reviews/`. Files that start with `_` are ignored.
 
 Required frontmatter: `title`, `slug`, `category`, `reviewType` (`hands-on` | `researched` | `reader`), `audience` (`owners` | `field` | `both`), `products`, disclosure fields, `updated`, and `sources`.
+
+`audience` uses the same values as guides and directory listings: `owners` (everyday pet households), `field` (hunt, trial, breed, rescue), or `both`.
 
 Rules:
 

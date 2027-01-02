@@ -1,6 +1,7 @@
 ---
 title: "Central Florida GSP Club Field Trial & Hunt Test (March 13-14, 2027)"
 slug: "central-florida-gspc-field-trial-hunt-test-march-2027"
+audience: "field"
 category: "events"
 summary: "An AKC field trial and hunt test weekend hosted by the Central Florida German Shorthaired Pointer Club, March 13-14, 2027, at Persimmon Hallow Farm in Paisley, FL."
 region: "Southeast"

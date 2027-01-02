@@ -1,6 +1,7 @@
 ---
 title: "German Shorthaired Pointer Club of Atlanta Field Trial (January 21-23, 2027)"
 slug: "gspc-atlanta-field-trial-january-2027"
+audience: "field"
 category: "events"
 summary: "An AKC-approved pointing breed field trial hosted by the GSP Club of Atlanta, January 21-23, 2027, in Arabi, GA."
 region: "Southeast"

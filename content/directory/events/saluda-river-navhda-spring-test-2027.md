@@ -1,6 +1,7 @@
 ---
 title: "Saluda River NAVHDA Spring Test 2027 (March 12-14)"
 slug: "saluda-river-navhda-spring-test-2027"
+audience: "field"
 category: "events"
 summary: "A NAVHDA Natural Ability, Gun Dog, and Utility test weekend hosted by the Saluda River Chapter, March 12-14, 2027, in Silverstreet, SC."
 region: "Southeast"

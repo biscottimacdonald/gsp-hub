@@ -2,6 +2,7 @@
 title: "Listing title"
 slug: "listing-slug"
 category: "breeders-rescues" # breeders-rescues | trainers-clubs | events | gear-supplies | health-training
+audience: "both" # owners | field | both
 summary: "One or two sentences for cards and search."
 region: "National" # Southeast | Midwest | Northeast | West | Southwest | National (breeders-rescues)
 location: "City, State or National"

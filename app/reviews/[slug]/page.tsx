@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { AudienceBadge } from "@/components/AudienceBadge";
 import { Container } from "@/components/Container";
 import { HowWeReviewed } from "@/components/HowWeReviewed";
 import { JsonLd } from "@/components/JsonLd";
@@ -8,7 +9,6 @@ import { ReviewDisclosure } from "@/components/ReviewDisclosure";
 import { ReviewTypeBadge } from "@/components/ReviewTypeBadge";
 import { HANDS_ON_REVIEWS_ENABLED } from "@/lib/hands-on-reviews";
 import {
-  REVIEW_AUDIENCE_LABELS,
   getAllReviews,
   getReview,
   getReviewCategoryMeta,
@@ -120,14 +120,14 @@ export default async function ReviewPage({
           <span className="text-xs font-semibold uppercase tracking-wide text-rust">
             {category.name}
           </span>
+          <AudienceBadge audience={review.audience} />
         </div>
         <h1 className="mt-3 max-w-3xl font-display text-4xl text-forest">
           {review.title}
         </h1>
         <p className="mt-3 max-w-3xl text-muted">{review.description}</p>
         <p className="mt-2 text-sm text-muted">
-          {REVIEW_AUDIENCE_LABELS[review.audience]}
-          {review.updated ? ` · Updated ${review.updated}` : ""}
+          {review.updated ? `Updated ${review.updated}` : ""}
         </p>
 
         <div className="mt-6 grid max-w-3xl gap-4">

@@ -3,6 +3,11 @@
 import { useMemo, useState } from "react";
 import { DirectoryCard } from "@/components/DirectoryCard";
 import {
+  AUDIENCE_FILTERS,
+  matchesAudience,
+  type AudienceFilter,
+} from "@/lib/audience";
+import {
   DIRECTORY_CATEGORIES,
   DIRECTORY_REGIONS,
   type DirectoryCategorySlug,
@@ -12,18 +17,21 @@ import type { DirectoryEntry } from "@/lib/types";
 type DirectoryExplorerProps = {
   entries: DirectoryEntry[];
   initialCategory?: DirectoryCategorySlug | "all";
+  initialAudience?: AudienceFilter;
   showRegionFilter?: boolean;
 };
 
 export function DirectoryExplorer({
   entries,
   initialCategory = "all",
+  initialAudience = "all",
   showRegionFilter = false,
 }: DirectoryExplorerProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<DirectoryCategorySlug | "all">(
     initialCategory,
   );
+  const [audience, setAudience] = useState<AudienceFilter>(initialAudience);
   const [region, setRegion] = useState<string>("all");
 
   const regionEnabled =
@@ -33,6 +41,7 @@ export function DirectoryExplorer({
     const needle = query.trim().toLowerCase();
     return entries.filter((entry) => {
       if (category !== "all" && entry.category !== category) return false;
+      if (!matchesAudience(entry.audience, audience)) return false;
       if (
         regionEnabled &&
         region !== "all" &&
@@ -52,7 +61,7 @@ export function DirectoryExplorer({
         .toLowerCase();
       return haystack.includes(needle);
     });
-  }, [category, entries, query, region, regionEnabled]);
+  }, [audience, category, entries, query, region, regionEnabled]);
 
   return (
     <div>
@@ -67,6 +76,23 @@ export function DirectoryExplorer({
             className="w-full rounded-md border border-stone-border bg-white px-3 py-2 outline-none ring-forest focus:ring-2"
           />
         </label>
+
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Audience">
+          {AUDIENCE_FILTERS.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              onClick={() => setAudience(item.value)}
+              className={`rounded-full px-3 py-1 text-sm ${
+                audience === item.value
+                  ? "bg-forest text-parchment"
+                  : "border border-stone-border bg-white text-forest"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
 
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Categories">
           <button

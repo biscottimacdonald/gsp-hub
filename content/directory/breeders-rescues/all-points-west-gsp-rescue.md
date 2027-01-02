@@ -1,6 +1,7 @@
 ---
 title: "All Points West German Shorthaired Pointer Rescue"
 slug: "all-points-west-gsp-rescue"
+audience: "both"
 category: "breeders-rescues"
 summary: "A volunteer-run, foster-based 501(c)(3) GSP rescue serving Colorado, Wyoming, and New Mexico."
 region: "West"

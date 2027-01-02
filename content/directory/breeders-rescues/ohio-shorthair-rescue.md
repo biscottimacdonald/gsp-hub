@@ -1,6 +1,7 @@
 ---
 title: "Ohio Shorthair Rescue"
 slug: "ohio-shorthair-rescue"
+audience: "both"
 category: "breeders-rescues"
 summary: "An all-volunteer nonprofit GSP rescue placing German Shorthaired Pointers in Ohio and parts of Indiana and Kentucky."
 region: "Midwest"

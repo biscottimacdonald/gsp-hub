@@ -4,6 +4,7 @@ slug: "essential-gear-checklist"
 description: "A practical gear checklist for German Shorthaired Pointer owners covering everyday life, trail days, and upland season."
 date: "2026-12-08"
 updated: "2026-12-19"
+audience: "both"
 category: "Gear"
 featured: true
 quickAnswer: "Start with fit and function: a well-fitted collar or harness, ID, a check cord, a crate, and basic grooming tools. Add trail and upland kit only when you actually do those activities. Buy for briars, weather, and recovery, not for a catalog photo."

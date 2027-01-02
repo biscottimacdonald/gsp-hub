@@ -2,9 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { AudienceBadge } from "@/components/AudienceBadge";
 import { ReviewTypeBadge } from "@/components/ReviewTypeBadge";
 import {
-  REVIEW_AUDIENCE_LABELS,
+  AUDIENCE_FILTERS,
+  matchesAudience,
+  type AudienceFilter,
+} from "@/lib/audience";
+import {
   REVIEW_CATEGORIES,
   REVIEW_TYPE_LABELS,
   getVisibleReviewTypes,
@@ -19,11 +24,13 @@ type ReviewCard = Pick<
 export function ReviewExplorer({ reviews }: { reviews: ReviewCard[] }) {
   const [category, setCategory] = useState<ReviewCategorySlug | "all">("all");
   const [reviewType, setReviewType] = useState<ReviewType | "all">("all");
+  const [audience, setAudience] = useState<AudienceFilter>("all");
   const visibleTypes = getVisibleReviewTypes();
 
   const filtered = reviews.filter((review) => {
     if (category !== "all" && review.category !== category) return false;
     if (reviewType !== "all" && review.reviewType !== reviewType) return false;
+    if (!matchesAudience(review.audience, audience)) return false;
     return true;
   });
 
@@ -61,6 +68,17 @@ export function ReviewExplorer({ reviews }: { reviews: ReviewCard[] }) {
         ))}
       </div>
 
+      <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Audience">
+        {AUDIENCE_FILTERS.map((item) => (
+          <FilterChip
+            key={item.value}
+            active={audience === item.value}
+            onClick={() => setAudience(item.value)}
+            label={item.label}
+          />
+        ))}
+      </div>
+
       {filtered.length === 0 ? (
         <p className="mt-8 text-sm text-muted">
           No reviews match those filters yet.
@@ -82,6 +100,7 @@ export function ReviewExplorer({ reviews }: { reviews: ReviewCard[] }) {
                   <span className="text-xs font-semibold uppercase tracking-wide text-rust">
                     {categoryMeta?.name ?? review.category}
                   </span>
+                  <AudienceBadge audience={review.audience} />
                 </div>
                 <h2 className="mt-3 font-display text-2xl text-forest">
                   {review.title}
@@ -90,8 +109,7 @@ export function ReviewExplorer({ reviews }: { reviews: ReviewCard[] }) {
                   {review.description}
                 </p>
                 <p className="mt-3 text-xs text-muted">
-                  {REVIEW_AUDIENCE_LABELS[review.audience]}
-                  {review.updated ? ` · Updated ${review.updated}` : ""}
+                  {review.updated ? `Updated ${review.updated}` : ""}
                 </p>
               </Link>
             );

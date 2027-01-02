@@ -1,6 +1,7 @@
 ---
 title: "German Shorthaired Pointer Club of Middle Tennessee"
 slug: "gspc-middle-tennessee"
+audience: "field"
 category: "trainers-clubs"
 summary: "An AKC-accredited GSP club in Middle Tennessee that hosts field trials, hunt tests, conformation, and performance events."
 region: "Southeast"
