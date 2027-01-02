@@ -40,6 +40,26 @@ function isHandsOnReviewPath(pathname: string) {
   return pathname.startsWith("/reviews/") && pathname !== "/reviews/methodology";
 }
 
+function withLocaleHeaders(request: NextRequest, locale: Locale) {
+  const headers = new Headers(request.headers);
+  headers.set("x-gsp-locale", locale);
+  return headers;
+}
+
+function nextWithLocale(request: NextRequest, locale: Locale) {
+  return NextResponse.next({
+    request: { headers: withLocaleHeaders(request, locale) },
+  });
+}
+
+function rewriteWithLocale(request: NextRequest, pathname: string, locale: Locale) {
+  const rewriteUrl = request.nextUrl.clone();
+  rewriteUrl.pathname = pathname;
+  return NextResponse.rewrite(rewriteUrl, {
+    request: { headers: withLocaleHeaders(request, locale) },
+  });
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -79,7 +99,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (stripped.locale && isPrefixedLocale(stripped.locale)) {
-    return NextResponse.next();
+    return nextWithLocale(request, stripped.locale);
   }
 
   if (cookieLocale && cookieLocale !== DEFAULT_LOCALE) {
@@ -90,9 +110,8 @@ export function proxy(request: NextRequest) {
   }
 
   if (cookieLocale === DEFAULT_LOCALE) {
-    const rewriteUrl = request.nextUrl.clone();
-    rewriteUrl.pathname = localePath("en", barePath) === "/" ? "/en" : `/en${barePath}`;
-    return NextResponse.rewrite(rewriteUrl);
+    const rewritePath = localePath("en", barePath) === "/" ? "/en" : `/en${barePath}`;
+    return rewriteWithLocale(request, rewritePath, DEFAULT_LOCALE);
   }
 
   const userAgent = request.headers.get("user-agent");
@@ -110,9 +129,8 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  const rewriteUrl = request.nextUrl.clone();
-  rewriteUrl.pathname = barePath === "/" ? "/en" : `/en${barePath}`;
-  return NextResponse.rewrite(rewriteUrl);
+  const rewritePath = barePath === "/" ? "/en" : `/en${barePath}`;
+  return rewriteWithLocale(request, rewritePath, DEFAULT_LOCALE);
 }
 
 export const config = {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useLocale } from "@/components/LocaleProvider";
-import { HANDS_ON_REVIEWS_ENABLED } from "@/lib/hands-on-reviews";
 import type { ReviewType } from "@/lib/types";
 
 export function HowWeReviewed({ reviewType }: { reviewType: ReviewType }) {
@@ -9,9 +8,7 @@ export function HowWeReviewed({ reviewType }: { reviewType: ReviewType }) {
   let copy = messages.reviews.researchedCopy;
 
   if (reviewType === "hands-on") {
-    copy = HANDS_ON_REVIEWS_ENABLED
-      ? messages.reviews.handsOnCopy
-      : messages.reviews.handsOnSoon;
+    copy = messages.reviews.handsOnCopy;
   }
 
   if (reviewType === "reader") {
